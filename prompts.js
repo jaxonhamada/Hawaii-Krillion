@@ -39,9 +39,9 @@ window.PROMPTS = [
     t: [
       ["Poke|poke bowl", "Spam musubi|musubi"],
       ["Loco moco", "Shave ice|shaved ice", "Poi", "Kālua pig|kalua pork|kalua", "Plate lunch", "Malasada|malasadas"],
-      ["Laulau", "Haupia", "Saimin", "Huli huli chicken|huli huli", "Lomi salmon|lomilomi salmon", "Manapua", "Mac salad|macaroni salad", "Chicken long rice", "Garlic shrimp"],
-      ["Pipikaula", "Butter mochi", "Kūlolo", "Squid lūʻau|luau stew", "Li hing mui|crack seed", "Chicken katsu|katsu", "Smoke meat", "Andagi|andagi", "ʻOpihi|limpets", "Kalbi|kalbi ribs", "Spam fried rice", "Teri beef|teriyaki beef", "Shoyu chicken", "Lilikoʻi butter|passion fruit butter", "Hawaiian sweet bread|sweet bread"],
-      ["ʻInamona", "Pateles|pasteles|pateles", "Arare|kakimochi", "Furikake chex|furikake mix", "Manjū|manju", "Chi chi dango|mochi", "Pohole", "ʻUlu|breadfruit", "Limu|seaweed", "Tako poke|tako", "Chili pepper water", "Hurricane popcorn", "Cone sushi|inari", "Pūlehu", "Portuguese sausage|portuguese bean soup", "Taro rolls|taro bread", "Guava chiffon|guava cake"]
+      ["Laulau", "Haupia", "Saimin", "Huli huli chicken|huli huli", "Lomi salmon|lomilomi salmon", "Manapua", "Mac salad|macaroni salad", "Chicken long rice", "Garlic shrimp", "Spam eggs rice|spam and eggs|spam eggs", "Oxtail soup|oxtail", "Korean chicken", "Spam", "Beef stew", "Hamburger steak"],
+      ["Pipikaula", "Butter mochi", "Kūlolo", "Squid lūʻau|luau stew", "Li hing mui|crack seed", "Chicken katsu|katsu", "Smoke meat", "Andagi|andagi", "ʻOpihi|limpets", "Kalbi|kalbi ribs", "Spam fried rice", "Teri beef|teriyaki beef", "Shoyu chicken", "Lilikoʻi butter|passion fruit butter", "Hawaiian sweet bread|sweet bread", "Meat jun", "Fried saimin", "Gau gee", "Chow fun", "Pork adobo|adobo", "Lumpia", "Pancit", "Mochiko chicken", "Kim chee|kimchi", "Okinawan sweet potato|purple sweet potato", "Ahi limu poke|limu poke", "Poi mochi", "Dry mein"],
+      ["ʻInamona", "Pateles|pasteles|pateles", "Arare|kakimochi", "Furikake chex|furikake mix", "Manjū|manju", "Chi chi dango|mochi", "Pohole", "ʻUlu|breadfruit", "Limu|seaweed", "Tako poke|tako", "Chili pepper water", "Hurricane popcorn", "Cone sushi|inari", "Pūlehu", "Portuguese sausage|portuguese bean soup", "Taro rolls|taro bread", "Guava chiffon|guava cake", "Pinakbet", "Dinuguan", "Bittermelon|ampalaya", "Pork hash", "Half moon", "Gau|nian gao", "Jai", "Nishime", "Kinpira gobo|kinpira", "Ozoni", "Kanten", "Sweet sour spare ribs", "Ogo|pickled ogo", "Pāʻiʻai|paiai", "Chocolate haupia pie|haupia pie", "Coco puffs", "Okazu|okazuya", "Bento"]
     ]
   },
   {
@@ -70,8 +70,8 @@ window.PROMPTS = [
       ["Aloha", "Mahalo"],
       ["ʻOhana", "Hula", "Lei", "Lūʻau", "ʻUkulele", "Wikiwiki|wiki wiki"],
       ["Keiki", "Kōkua", "Pau", "Mauka", "Makai", "Kāne", "Wahine", "Haole", "Pono", "Ono|ʻono", "Lānai", "Kahuna", "ʻĀina", "Kapu", "Honu"],
-      ["Kuleana", "Hale", "Puka", "Hapa", "Kamaʻāina", "Malihini", "Akamai", "Pūpū", "Pilikia", "Lolo", "Huhū", "Kai", "Moana", "Mele", "Mana", "Kupuna|kūpuna", "Kumu", "Hana hou|hanahou"],
-      ["Hoʻoponopono", "Lōkahi", "Kaona", "Holoholo", "Kuʻuipo", "Kīpuka", "Wela", "Hauʻoli", "Manaʻo", "Makua", "Pule", "Hoʻomalimali", "Nani", "Lanakila", "Laulima", "Mālama", "Ea", "Hilahila", "Mākaukau", "ʻAʻole", "ʻAe", "Kaukau", "Paniolo", "Hōʻailona"]
+      ["Kuleana", "Hale", "Puka", "Hapa", "Kamaʻāina", "Malihini", "Akamai", "Pūpū", "Pilikia", "Lolo", "Huhū", "Kai", "Moana", "Mele", "Mana", "Kupuna|kūpuna", "Kumu", "Hana hou|hanahou", "ʻŌkole|okole", "ʻŌpala|opala", "Kolohe", "Pupule", "Hāpai|hapai", "Hemo", "Makana", "Nui", "Kākou|kakou", "Wai"],
+      ["Hoʻoponopono", "Lōkahi", "Kaona", "Holoholo", "Kuʻuipo", "Kīpuka", "Wela", "Hauʻoli", "Manaʻo", "Makua", "Pule", "Hoʻomalimali", "Nani", "Lanakila", "Laulima", "Mālama", "Ea", "Hilahila", "Mākaukau", "ʻAʻole", "ʻAe", "Kaukau", "Paniolo", "Hōʻailona", "Kapakahi", "Liʻiliʻi|liilii", "Pōmaikaʻi|pomaikai", "Maikaʻi|maikai", "Hoʻolauleʻa|hoolaulea", "Pāʻina|paina", "Kanikapila", "Hōʻike|hoike", "Kāhea|kahea", "Kuʻu|kuu"]
     ]
   },
   {
@@ -90,8 +90,8 @@ window.PROMPTS = [
       ["Barack Obama|Obama"],
       ["Bruno Mars", "Duke Kahanamoku|Duke", "Jason Momoa|Momoa", "Israel Kamakawiwoʻole|Iz|Bruddah Iz|Israel"],
       ["Nicole Kidman", "Bette Midler", "Marcus Mariota|Mariota", "Tua Tagovailoa|Tua", "Jake Shimabukuro", "Bethany Hamilton", "Daniel Inouye|Inouye", "Don Ho", "Princess Kaʻiulani|Kaiulani", "Eddie Aikau"],
-      ["Carissa Moore", "Michelle Wie|Michelle Wie West", "Timothy Olyphant", "Jack Johnson", "Ellison Onizuka|Onizuka", "Patsy Mink", "Steve Case", "Tia Carrere", "Kelly Hu", "Auliʻi Cravalho", "Max Holloway", "BJ Penn|B.J. Penn", "Akebono", "Konishiki", "Lauren Graham", "Shane Victorino", "Mazie Hirono", "Brian Schatz", "Tulsi Gabbard", "Keali'i Reichel|Kealii Reichel"],
-      ["Nainoa Thompson", "Gabby Pahinui", "Mary Kawena Pukui|Pukui", "Hiram Fong", "Musashimaru", "Kurt Suzuki", "John John Florence", "Kai Lenny", "Kolten Wong", "Benny Agbayani", "Henry Kapono", "Willie K", "Keola Beamer", "Robert Cazimero|Roland Cazimero|Brothers Cazimero", "George Ariyoshi", "Daniel Akaka|Akaka", "Bernice Pauahi Bishop", "Rell Sunn"]
+      ["Carissa Moore", "Michelle Wie|Michelle Wie West", "Timothy Olyphant", "Jack Johnson", "Ellison Onizuka|Onizuka", "Patsy Mink", "Steve Case", "Tia Carrere", "Kelly Hu", "Auliʻi Cravalho", "Max Holloway", "BJ Penn|B.J. Penn", "Akebono", "Konishiki", "Lauren Graham", "Shane Victorino", "Mazie Hirono", "Brian Schatz", "Tulsi Gabbard", "Keali'i Reichel|Kealii Reichel", "Dwayne Johnson|The Rock", "Nicole Scherzinger", "Kelly Preston", "Jason Scott Lee", "Ryan Higa|nigahiga", "Mark Dacascos"],
+      ["Nainoa Thompson", "Gabby Pahinui", "Mary Kawena Pukui|Pukui", "Hiram Fong", "Musashimaru", "Kurt Suzuki", "John John Florence", "Kai Lenny", "Kolten Wong", "Benny Agbayani", "Henry Kapono", "Willie K", "Keola Beamer", "Robert Cazimero|Roland Cazimero|Brothers Cazimero", "George Ariyoshi", "Daniel Akaka|Akaka", "Bernice Pauahi Bishop", "Rell Sunn", "Rap Reiplinger|Rap", "Frank DeLima", "Andy Bumatai", "Augie T|Augie Tulba", "Brook Lee", "Angela Perez Baraquio", "Lois-Ann Yamanaka", "Haunani-Kay Trask", "George Helm"]
     ]
   },
   {
@@ -130,8 +130,8 @@ window.PROMPTS = [
       ["Honolulu", "Waikīkī"],
       ["Kailua", "Kāneʻohe", "Haleʻiwa", "Pearl City", "ʻAiea", "Kapolei", "ʻEwa Beach|Ewa", "Mililani", "Hawaiʻi Kai"],
       ["Waipahu", "Wahiawā", "Kaimukī", "Mānoa", "Kāhala", "Lāʻie", "Waimānalo", "Nuʻuanu", "Makiki", "Kalihi", "Waiʻanae", "Mākaha", "Kakaʻako", "Chinatown"],
-      ["Pālolo", "Kapahulu", "Mōʻiliʻili", "McCully", "Salt Lake", "Kaʻaʻawa", "Hauʻula", "Punaluʻu", "Kahuku", "Nānākuli", "Māʻili", "Waialua", "Kuliʻouʻou", "ʻĀina Haina", "Niu Valley", "Moanalua", "Waikele", "Makakilo", "Ko Olina"],
-      ["Kunia|Royal Kunia", "Kalaeloa", "Hālawa", "Pālama", "Liliha", "Iwilei", "Kapālama", "Kahaluʻu", "Waiāhole", "Waikāne", "ʻĀhuimanu", "Enchanted Lake", "Mokulēʻia", "Pauoa", "Wilhelmina Rise", "Maunawili", "Lanikai", "Pūpūkea", "Hōʻaeʻae", "Waiau", "Kalama Valley", "Foster Village", "Whitmore Village"]
+      ["Pālolo", "Kapahulu", "Mōʻiliʻili", "McCully", "Salt Lake", "Kaʻaʻawa", "Hauʻula", "Punaluʻu", "Kahuku", "Nānākuli", "Māʻili", "Waialua", "Kuliʻouʻou", "ʻĀina Haina", "Niu Valley", "Moanalua", "Waikele", "Makakilo", "Ko Olina", "Downtown|Downtown Honolulu", "Waipiʻo|Waipio", "Kalihi Valley", "St. Louis Heights|Saint Louis Heights", "Sunset Beach", "Kualoa"],
+      ["Kunia|Royal Kunia", "Kalaeloa", "Hālawa", "Pālama", "Liliha", "Iwilei", "Kapālama", "Kahaluʻu", "Waiāhole", "Waikāne", "ʻĀhuimanu", "Enchanted Lake", "Mokulēʻia", "Pauoa", "Wilhelmina Rise", "Maunawili", "Lanikai", "Pūpūkea", "Hōʻaeʻae", "Waiau", "Kalama Valley", "Foster Village", "Whitmore Village", "Dowsett Highlands", "ʻĀlewa Heights|Alewa Heights", "Pacific Heights", "Maunalani Heights", "Village Park", "Gentry", "Ocean Pointe", "Iroquois Point", "Temple Valley", "Kawela", "Black Point", "Portlock", "Hahaʻione|Hahaione", "Waiʻalae Iki|Waialae Iki", "Wailupe", "Mililani Mauka", "Launani Valley", "Kalihi Kai", "Kamehameha Heights", "Papakōlea|Papakolea", "Lualualei", "Mānana|Manana", "Waimalu", "Newtown", "Pearl City Peninsula"]
     ]
   },
   {
@@ -159,9 +159,9 @@ window.PROMPTS = [
     t: [
       ["Over the Rainbow|Somewhere over the rainbow|Over the Rainbow What a Wonderful World", "Aloha ʻOe|Aloha Oe"],
       ["Tiny Bubbles", "Blue Hawaii", "Hawaiian Roller Coaster Ride", "Hawaii Five-O|Hawaii Five-O theme|Hawaii 5-0", "Pearly Shells", "Mele Kalikimaka", "Hawaiʻi Ponoʻī"],
-      ["Hawaiʻi 78|Hawaii 78", "My Little Grass Shack|Little Grass Shack", "Lovely Hula Hands", "Sweet Leilani", "Hiʻilawe", "White Sandy Beach|White Sandy Beach of Hawaii", "Kaulana Nā Pua", "Hawaiian Wedding Song|Ke Kali Nei Au", "Hawaiian Lullaby"],
-      ["E Ala E", "Kawika", "Waimānalo Blues", "Puamana", "Kuʻu Home O Kahaluʻu", "Honolulu City Lights", "Island Style", "Henehene Kou ʻAka", "Pūpū Hinuhinu", "Beyond the Reef", "Lahainaluna", "Molokaʻi Slide", "Ka Uluwehi O Ke Kai", "Hanalei Moon", "Hōlei"],
-      ["Ahi Wela", "Wahine ʻIlikea", "Kaimana Hila", "Waikīkī", "Ulupalakua", "Kaʻa Ahi Kahului", "Hula O Makee", "Hawaiian Soul", "Nā Moku ʻEhā", "Kaleohano", "Pua Lililehua", "Kuʻu Pua I Paoakalani", "Hele On to Kauai", "Sanoe", "Kanaka Waiwai"]
+      ["Hawaiʻi 78|Hawaii 78", "My Little Grass Shack|Little Grass Shack", "Lovely Hula Hands", "Sweet Leilani", "Hiʻilawe", "White Sandy Beach|White Sandy Beach of Hawaii", "Kaulana Nā Pua", "Hawaiian Wedding Song|Ke Kali Nei Au", "Hawaiian Lullaby", "Hawaiʻi Aloha|Hawaii Aloha"],
+      ["E Ala E", "Kawika", "Waimānalo Blues", "Puamana", "Kuʻu Home O Kahaluʻu", "Honolulu City Lights", "Island Style", "Henehene Kou ʻAka", "Pūpū Hinuhinu", "Beyond the Reef", "Lahainaluna", "Molokaʻi Slide", "Ka Uluwehi O Ke Kai", "Hanalei Moon", "Hōlei", "Better Together", "Banana Pancakes", "Just the Way You Are", "Uptown Funk", "Kawaipunahele", "Hawaiian Supaman"],
+      ["Ahi Wela", "Wahine ʻIlikea", "Kaimana Hila", "Waikīkī", "Ulupalakua", "Kaʻa Ahi Kahului", "Hula O Makee", "Hawaiian Soul", "Nā Moku ʻEhā", "Kaleohano", "Pua Lililehua", "Kuʻu Pua I Paoakalani", "Hele On to Kauai", "Sanoe", "Kanaka Waiwai", "Ka Makani Kāʻili Aloha|Ka Makani Kaili Aloha", "Kona Kai ʻŌpua|Kona Kai Opua", "Pua Hone"]
     ]
   },
   {
@@ -274,9 +274,6 @@ window.PROMPTS = [
       ["Joey Cabell", "Ben Aipa", "Reno Abellira", "Larry Bertlemann", "Eddie Rothman", "Shawn Briley", "Billy Kemper", "Ian Walsh", "Shane Dorian", "Nathan Florence", "Ivan Florence", "Pancho Sullivan", "Myles Padaca", "Liam McNamara", "Wendell Aoki"]
     ]
   },
-
-  // ───────────── Added from the December 2026 research pass ─────────────
-  // ───────────── PIDGIN & LANGUAGE ─────────────
   {
     q: "Name a Pidgin word or phrase",
     t: [
@@ -317,8 +314,6 @@ window.PROMPTS = [
       ["Kuʻemaka|kuemaka", "Lihilihi", "ʻAuwae|auwae", "Kuʻekuʻe|kuekue|kuʻekuʻe lima", "Ate", "Akemāmā|akemama", "Kikala", "Manamana wāwae|manamana wawae", "Poho lima", "Kuʻekuʻe wāwae|kuekue wawae", "Maiʻuʻu|maiuu"]
     ]
   },
-
-  // ───────────── CULTURE ─────────────
   {
     q: "Name a Hawaiian instrument or hula implement",
     t: [
@@ -369,8 +364,6 @@ window.PROMPTS = [
       ["Alingano Maisu", "Moʻokiha o Piʻilani|mookiha", "Nāmāhoe|namahoe", "Iosepa", "Satawal", "Taputapuātea|taputapuatea", "Kālepa Baybayan|Kalepa Baybayan", "Bruce Blankenfeld", "Chad Baybayan", "Shorty Bertelmann", "Clay Bertelmann", "Hōkūleʻa 1976|1976 voyage", "Makaliʻi constellation|Pleiades", "Hānaiakamalama|Southern Cross", "Manaiakalani"]
     ]
   },
-
-  // ───────────── SPORTS ─────────────
   {
     q: "Name a sporting event held in Hawaiʻi",
     t: [
@@ -411,8 +404,6 @@ window.PROMPTS = [
       ["Honokaʻa|Honokaa", "Kohala", "Kaʻū|Kau", "Pāhoa|Pahoa", "Keaʻau|Keaau", "Waimea High", "Molokaʻi High|Molokai", "Lānaʻi High|Lanai", "Island Pacific Academy|IPA", "Le Jardin|Le Jardin Academy", "Hanalani", "Hawaiian Mission Academy", "Olomana", "Kanu o ka ʻĀina|Kanu", "Hālau Kū Māna|Halau Ku Mana", "Kua o ka Lā|Kua o ka La", "Parker School", "Saint Joseph|St Joseph", "Island School", "Maui Preparatory Academy|Maui Prep", "Saint Anthony|St Anthony", "Hāna|Hana High", "Hakipuʻu Learning Center|Hakipuu"]
     ]
   },
-
-  // ───────────── FOOD ─────────────
   {
     q: "Name a restaurant or food spot in Hawaiʻi",
     t: [
@@ -453,8 +444,6 @@ window.PROMPTS = [
       ["Kaʻū coffee|Kau coffee", "Volcano Island Honey", "Aliʻi Kula Lavender|Alii Kula Lavender", "Maui Wine", "Island Princess", "Hāmākua Mushrooms|Hamakua Mushrooms", "Kahuku Farms", "Waialua Soda Works|Waialua Soda", "Hilo Homemade Ice Cream", "Lappert's|Lapperts", "Tropical Dreams", "Big Island Bees", "Love's Bakery|Loves Bakery", "Meadow Gold|Meadow Gold Hawaii", "Aloha Tofu", "Yick Lung", "Tutuvi", "Kona Red", "Molokaʻi Sea Salt|Molokai salt"]
     ]
   },
-
-  // ───────────── SCREEN ─────────────
   {
     q: "Name a movie or TV show set or filmed in Hawaiʻi",
     t: [
@@ -463,6 +452,156 @@ window.PROMPTS = [
       ["Blue Hawaii", "The Descendants|Descendants", "Pearl Harbor", "From Here to Eternity", "Soul Surfer", "Dog the Bounty Hunter", "Jumanji|Jumanji Welcome to the Jungle", "Raiders of the Lost Ark|Raiders", "Kong: Skull Island|Kong Skull Island", "Chief of War", "Just Go With It", "Jurassic World", "Tropic Thunder", "Godzilla", "Aloha"],
       ["North Shore", "Tora! Tora! Tora!|Tora Tora Tora", "South Pacific", "Hawaii (1966)|Hawaii", "Six Days Seven Nights|Six Days, Seven Nights", "Pirates of the Caribbean: On Stranger Tides|On Stranger Tides", "Battleship", "Catching Fire|Hunger Games Catching Fire", "Waterworld", "Hawaiian Eye", "Snakes on a Plane", "Gilligan's Island", "Paradise, Hawaiian Style|Paradise Hawaiian Style", "Baywatch Hawaii", "Doogie Kameāloha|Doogie Kamealoha", "Princess Kaiulani"],
       ["Rescue: HI-Surf|Rescue HI-Surf|Rescue Hi Surf", "The Byrds of Paradise|Byrds of Paradise", "Picture Bride", "Molokai: The Story of Father Damien|Molokai", "King Kong (1976)|King Kong", "Donovan's Reef", "Gidget Goes Hawaiian", "Aloha from Hawaii|Elvis Aloha from Hawaii", "Honeymoon in Vegas", "A Perfect Getaway", "Kumu Hina", "Hawaii's Last Queen", "Waikiki Wedding", "Ride the Wild Surf", "Da Braddahs", "Hawaiian: The Legend of Eddie Aikau|Legend of Eddie Aikau", "Kona Coast"]
+    ]
+  },
+  {
+    q: "Name a musician or band from Hawaiʻi",
+    t: [
+      ["Israel Kamakawiwoʻole|Iz|Bruddah Iz|Israel Kamakawiwoole", "Bruno Mars"],
+      ["Jack Johnson", "Don Ho", "Jake Shimabukuro", "Gabby Pahinui", "Kealiʻi Reichel|Kealii Reichel", "Kalapana", "Brothers Cazimero|Cazimero", "Makaha Sons|Mākaha Sons"],
+      ["Hapa", "Kolohe Kai", "Josh Tatofi", "Maoli", "Ekolu", "Three Plus", "Natural Vibrations|Natural Vibes", "Cecilio & Kapono|Cecilio and Kapono|C&K", "Henry Kapono", "Kapena", "Fiji", "Amy Hānaialiʻi|Amy Hanaialii|Amy Hanaialii Gilliom", "Raiatea Helm", "Hoʻokena|Hookena", "Ledward Kaʻapana|Led Kaapana|Ledward Kaapana", "Dennis Kamakahi", "Genoa Keawe|Aunty Genoa", "Alfred Apaka", "Sudden Rush", "Nā Leo Pilimehana|Na Leo", "Willie K", "Keola Beamer", "Kalani Peʻa|Kalani Pea", "Anuhea", "The Green", "Paula Fuga"],
+      ["Bruddah Waltah", "Manaʻo Company|Manao Company", "Kaʻau Crater Boys|Kaau Crater Boys", "Hawaiian Style Band", "Moe Keale", "Ray Kāne|Ray Kane", "Sonny Chillingworth", "Kahauanu Lake", "Ernie Cruz Jr", "Danny Kaleikini", "Kuana Torres Kahele|Kuana", "Kamakakēhau Fernandez|Kamakakehau", "Mark Yamanaka", "Lehua Kalima", "Nāpua Greig|Napua Greig", "Kimié Miner|Kimie Miner", "Sean Naʻauao|Sean Naauao", "Olomana", "Sunday Mānoa|Sunday Manoa", "Peter Moon|Peter Moon Band", "Kainani Kahaunaele", "Sons of Hawaii", "Brother Noland", "Teresa Bright"],
+      ["Lena Machado", "Charles E. King|Charles King", "Queen Liliʻuokalani|Liliuokalani", "King Kalākaua|Kalakaua", "Edith Kanakaʻole|Aunty Edith|Edith Kanakaole", "George Kahumoku Jr|George Kahumoku", "Cyril Pahinui", "Martin Pahinui", "Bla Pahinui", "Ozzie Kotani", "Palani Vaughan", "Jerry Santos", "Hui ʻOhana|Hui Ohana", "Robert Cazimero", "Roland Cazimero", "Nina Keali'iwahamana|Nina Kealiiwahamana", "Bill Aliʻiloa Lincoln|Bill Lincoln", "Johnny Noble", "Sol Hoʻopiʻi|Sol Hoopii", "Joseph Kekuku|Kekuku", "Alice Namakelua|Aunty Alice Namakelua", "Pekelo", "Tavana"]
+    ]
+  },
+  {
+    q: "Name a word you'd hear at a hula hālau",
+    t: [
+      ["Hula", "Kumu|kumu hula"],
+      ["Hālau|halau", "Kahiko", "ʻAuana|auana", "Mele", "Oli|chant", "Lei"],
+      ["Kāholo|kaholo", "Hela", "ʻAmi|ami", "ʻUwehe|uwehe", "Pāʻū|pau skirt", "Haumāna|haumana|students", "Ipu", "Merrie Monarch", "Kāhea|kahea", "Hoʻopaʻa|hoopaa", "ʻŌlapa|olapa|dancers"],
+      ["Kaʻo|kao", "Lele", "Kuʻi|kui", "Hula noho|noho", "ʻŪniki|uniki|graduation", "Kūpeʻe|kupee", "Lei poʻo|lei poo", "Kaona", "Hoʻi|hoi|exit dance", "Kaʻi|kai|entrance dance", "Kuahu|altar", "Laka", "Mākaukau|makaukau|ready"],
+      ["Kalākaua step|kalakaua", "Huli", "Kāwelu|kawelu", "Mele inoa", "Mele kāhea|mele kahea", "Mele komo", "Hula pahu", "Hula kiʻi|hula kii|puppet hula", "Hula pūʻili|hula puili", "Hula ʻulīʻulī|hula uliuli", "Hula kālaʻau|hula kalaau", "Hula ʻiliʻili|hula iliili", "Hoʻokupu|hookupu", "Kapu aloha"]
+    ]
+  },
+  {
+    q: "Name a kind of lei",
+    t: [
+      ["Plumeria", "Orchid"],
+      ["Pīkake|pikake|jasmine", "Tuberose", "Maile", "Ti leaf|kī|ti", "Kukui nut|kukui", "Carnation"],
+      ["Pakalana", "ʻIlima|ilima", "Puakenikeni", "Crown flower|pua kalaunu", "Lehua|ʻōhiʻa lehua|ohia lehua", "Hala|pandanus", "Ginger|ʻawapuhi|white ginger", "Shell|shell lei|shells", "Candy|candy lei", "Money|money lei", "Ribbon|ribbon lei", "Feather|feather lei|lei hulu"],
+      ["Mokihana", "Lokelani", "Kaunaʻoa|kaunaoa", "Hinahina", "Pūpū Niʻihau|Niihau shell|pupu niihau", "Lauaʻe|lauae", "Palapalai", "Bougainvillea", "Stephanotis", "Kiele|gardenia", "Seed|seed lei", "Haku|haku lei", "Kui|kui lei", "Wili|wili lei", "Hili|hili lei", "Humuhumu", "ʻŌhai aliʻi|ohai alii"],
+      ["Māmane|mamane", "ʻAʻaliʻi|aalii", "Lehua mamo", "Kupukupu|kupukupu fern", "ʻUkiʻuki|ukiuki", "Halapepe", "Pua aloalo|hibiscus", "Akulikuli", "Wiliwili|wiliwili seed", "Mānele|manele|soapberry", "Kukui blossom", "ʻŌhelo|ohelo", "Lei niho palaoa|niho palaoa", "Makaloa"]
+    ]
+  },
+  {
+    q: "Name a road, street or highway on Oʻahu",
+    t: [
+      ["H-1|H1|H-1 Freeway|Lunalilo Freeway", "Kalākaua Avenue|Kalakaua|Kalakaua Ave"],
+      ["Pali Highway|Pali", "Kamehameha Highway|Kam Highway|Kam Hwy", "Ala Moana Boulevard|Ala Moana Blvd", "King Street|King St", "Kapiʻolani Boulevard|Kapiolani|Kapiolani Blvd", "Likelike Highway|Likelike", "H-3|H3"],
+      ["H-2|H2", "Beretania Street|Beretania", "Kūhiō Avenue|Kuhio Ave|Kuhio", "Nimitz Highway|Nimitz", "Farrington Highway|Farrington", "Kalanianaʻole Highway|Kalanianaole|Kal Hwy", "Moanalua Freeway|Moanalua Fwy", "Keʻeaumoku Street|Keeaumoku", "University Avenue|University Ave", "Waiʻalae Avenue|Waialae Ave", "Kapahulu Avenue|Kapahulu", "Ward Avenue|Ward Ave", "Dillingham Boulevard|Dillingham", "Fort Weaver Road|Fort Weaver", "Kunia Road|Kunia", "Kahekili Highway|Kahekili", "Zipper lane|zipper"],
+      ["Tantalus Drive|Tantalus", "Round Top Drive|Round Top", "Monsarrat Avenue|Monsarrat", "Piʻikoi Street|Piikoi", "Punchbowl Street", "Bishop Street", "Fort Street Mall|Fort Street", "Nuʻuanu Avenue|Nuuanu Ave", "McCully Street", "Hotel Street", "Maunakea Street|Maunakea", "Liliha Street", "School Street", "Vineyard Boulevard|Vineyard", "Wilder Avenue|Wilder", "Kāhala Avenue|Kahala Ave", "Diamond Head Road", "Lewers Street|Lewers", "Salt Lake Boulevard|Salt Lake Blvd", "Kamehameha IV Road", "Kalihi Street", "Sand Island Access Road", "Wilson Tunnel", "Pensacola Street|Pensacola", "Koko Head Avenue", "Kīlauea Avenue|Kilauea Ave", "Kaheka Street|Kaheka", "Isenberg Street|Isenberg", "H-201|Interstate H-201", "Kailua Road", "Kāneʻohe Bay Drive|Kaneohe Bay Drive"],
+      ["Kaʻaʻahi Street|Kaaahi", "Keawe Street", "Atkinson Drive|Atkinson", "Paoakalani Avenue|Paoakalani", "Kaʻiulani Avenue|Kaiulani Ave", "Seaside Avenue", "Saratoga Road", "Olohana Street", "Middle Street", "Puʻuloa Road|Puuloa", "Harding Avenue", "Aolele Street", "Pūpūkea Road|Pupukea Road", "Kaukonahua Road", "Kamokila Boulevard", "Kualakaʻi Parkway|Kualakai|North-South Road", "Kapolei Parkway", "Kaʻahumanu Street|Kaahumanu St", "Kaonohi Street|Kaonohi", "Moanalua Road", "Lusitana Street", "Prospect Street", "Alexander Street", "Keolu Drive"]
+    ]
+  },
+  {
+    q: "Name a store or shopping center in Hawaiʻi",
+    t: [
+      ["Ala Moana Center|Ala Moana", "Longs Drugs|Longs"],
+      ["Foodland", "Don Quijote|Don Quixote|Donki|Daiei", "Times Supermarket|Times", "ABC Stores|ABC", "Pearlridge|Pearlridge Center", "Costco"],
+      ["Kāhala Mall|Kahala Mall", "Windward Mall", "Ka Makana Aliʻi|Ka Makana Alii", "Royal Hawaiian Center", "International Market Place", "Waikele Premium Outlets|Waikele", "Ward Village|Ward Centers", "City Mill", "Star Market", "KTA|KTA Super Stores", "Tamura's|Tamuras", "Shirokiya", "Whalers Village", "Queen Kaʻahumanu Center|Kaahumanu Center", "Prince Kūhiō Plaza|Prince Kuhio Plaza", "Kukui Grove|Kukui Grove Center", "Liberty House", "Sears"],
+      ["Big Save", "Safeway", "HPM|HPM Building Supply", "Aloha Tower Marketplace", "Mililani Town Center", "Kapolei Commons", "Maui Mall", "Lahaina Cannery Mall|Cannery Mall", "Koko Marina Center|Koko Marina", "Hawaiʻi Kai Towne Center|Hawaii Kai Towne Center", "Windward City Shopping Center|Windward City", "Market City", "Ward Warehouse", "Puck's Alley|Pucks Alley", "Pearl Highlands Center|Pearl Highlands", "Waimalu Shopping Center", "Stadium Mall", "Dole Cannery", "Keauhou Shopping Center", "Kona Commons", "Queens' MarketPlace|Queens Marketplace", "Kings' Shops|Kings Shops", "Coconut Marketplace", "Kauaʻi Village|Kauai Village", "Waiākea Center|Waiakea Center", "Marukai", "Nijiya", "Palama Supermarket|Palama Market", "Gem|Gem Store", "Woolworth|Woolworths", "Holiday Mart"],
+      ["Sack N Save|Sack and Save", "Food Pantry", "Kamehameha Shopping Center", "Kahului Shopping Center", "Tamashiro Market", "Kokua Market", "Down to Earth", "Island Naturals", "Ben Franklin|Ben Franklin Crafts", "HIC|Hawaiian Island Creations", "Town & Country Surf|T&C|Town and Country", "Hilo Hattie", "Iida's|Iidas"]
+    ]
+  },
+  {
+    q: "Name something in a Hawaiʻi plate lunch",
+    t: [
+      ["Rice|two scoop rice|two scoops rice|white rice", "Mac salad|macaroni salad"],
+      ["Kalua pig|kalua pork", "Chicken katsu|katsu", "Teriyaki beef|teri beef", "Kalbi|kalbi short ribs", "Garlic chicken", "Loco moco", "Hamburger steak|hamburger", "BBQ chicken|barbecue chicken"],
+      ["Mochiko chicken", "Beef stew", "Laulau", "Lomi salmon", "Pork adobo|adobo", "Spam", "Mahi mahi|mahi|fried mahi", "Chili|chili rice", "Curry|beef curry", "Fried chicken", "Shoyu chicken", "Hawaiian plate", "Mixed plate", "Furikake salmon", "Korean chicken", "Poke"],
+      ["Oxtail soup|oxtail", "Meat jun", "Mandoo|mandu", "Butterfish|misoyaki butterfish", "Pipikaula", "Squid lūʻau|squid luau", "Chicken long rice", "Kim chee|kimchi", "Tonkatsu|pork katsu", "Sweet sour spare ribs|sweet sour ribs", "Brown gravy|gravy", "Corned beef cabbage|corned beef and cabbage", "Pork tofu", "Garlic shrimp", "Ahi fry|fried ahi", "Fish tempura", "Teriyaki chicken|teri chicken", "Beef broccoli", "Pork chop|pork chops", "Haupia"],
+      ["Pork and peas|pork with peas", "Chop steak", "Meat loaf|meatloaf", "Chicken papaya|tinola", "Sinigang", "Dinuguan", "Pinakbet", "Lechon kawali", "Fried noodles|chow mein", "Potato mac salad|potato mac", "Tossed salad|green salad", "Takuan", "Kalua cabbage", "Nishime", "Shoyu pork", "Ahi limu poke|limu poke"]
+    ]
+  },
+  {
+    q: "Name a family word in Hawaiian",
+    t: [
+      ["ʻOhana|ohana", "Tūtū|tutu"],
+      ["Kupuna|kūpuna|kupuna", "Keiki", "Makua", "Kāne|kane", "Wahine"],
+      ["Makuakāne|makuakane|father", "Makuahine|mother", "Hānai|hanai", "Pēpē|pepe|baby", "Moʻopuna|moopuna|grandchild"],
+      ["Kaikuaʻana|kaikuaana", "Kaikaina", "Kaikunāne|kaikunane", "Kaikuahine", "Keikikāne|keikikane", "Kaikamahine", "Kupuna kāne|kupuna kane|grandfather", "Kupuna wahine|grandmother"],
+      ["Hiapo|firstborn", "Muli loa|lastborn", "Pōkiʻi|pokii", "Punahele|favorite", "Kaikoʻeke|kaikoeke", "Hūnōna|hunona", "Makua hūnōai|makua hunoai", "Kupuna kualua", "Moʻopuna kuakahi|moopuna kuakahi", "Kahu hānai|kahu hanai"]
+    ]
+  },
+  {
+    q: "Name a Hawaiʻi politician, past or present",
+    t: [
+      ["Barack Obama|Obama", "Daniel Inouye|Inouye|Dan Inouye"],
+      ["Josh Green", "Brian Schatz|Schatz", "Mazie Hirono|Hirono", "Tulsi Gabbard|Gabbard", "David Ige|Ige", "Neil Abercrombie|Abercrombie", "Rick Blangiardi|Blangiardi"],
+      ["Linda Lingle|Lingle", "Ben Cayetano|Cayetano", "John Waiheʻe|John Waihee|Waihee", "George Ariyoshi|Ariyoshi", "Patsy Mink|Patsy Takemoto Mink", "Daniel Akaka|Akaka", "Hiram Fong", "Spark Matsunaga|Matsunaga", "Mufi Hannemann|Mufi", "Kirk Caldwell", "Jill Tokuda|Tokuda", "Ed Case", "Frank Fasi|Fasi", "John A. Burns|Jack Burns|John Burns"],
+      ["Jeremy Harris", "Peter Carlisle", "Colleen Hanabusa|Hanabusa", "Cecil Heftel", "Duke Aiona|James Duke Aiona|Aiona", "Kai Kahele|Kahele", "Charles Djou|Djou", "Mark Takai", "Sanford Dole|Sanford B. Dole", "Lorrin Thurston", "Pat Saiki", "William Quinn", "Sylvia Luke", "Shan Tsutsui", "Neal Blaisdell|Blaisdell", "Robert Wilcox|Robert William Wilcox"],
+      ["Prince Kūhiō|Kuhio|Jonah Kuhio Kalanianaole", "Wallace Rider Farrington", "Lawrence Judd", "Oren Long", "Joseph Farrington", "Samuel Wilder King", "Doug Chin", "Clayton Hee", "Johnny Wilson|John H. Wilson", "Eileen Anderson", "Carol Fukunaga", "Brickwood Galuteria", "Duke Kahanamoku|Sheriff Duke", "Ron Menor", "Kaniela Ing", "Kalani English", "Ann Kobayashi"]
+    ]
+  },
+  {
+    q: "Name a military base or site in Hawaiʻi",
+    t: [
+      ["Pearl Harbor"],
+      ["Schofield Barracks|Schofield", "Hickam|Hickam Air Force Base|Joint Base Pearl Harbor-Hickam|JBPHH", "Kāneʻohe Bay|Kaneohe Marine Base|Marine Corps Base Hawaii|MCBH", "Fort Shafter"],
+      ["Pōhakuloa|Pohakuloa|PTA", "Wheeler|Wheeler Army Airfield", "Barbers Point|NAS Barbers Point|Kalaeloa", "Camp Smith|Camp H.M. Smith", "Tripler|Tripler Army Medical Center", "Pacific Missile Range Facility|PMRF|Barking Sands", "Bellows", "Fort DeRussy", "Ford Island"],
+      ["Kahuku Training Area", "Mākua Military Reservation|Makua", "Dillingham Airfield|Dillingham", "Lualualei|Naval Magazine Lualualei", "Fort Ruger", "Fort Kamehameha", "Helemano", "Kunia Tunnel|Kunia", "Puʻuloa Range|Puuloa Range", "Kīlauea Military Camp|Kilauea Military Camp|KMC", "Red Hill"],
+      ["Fort Weaver", "Fort Armstrong", "Luke Field", "Mōkapu|Mokapu", "Kōkeʻe Air Force Station|Kokee Air Force Station", "Mount Kaʻala station|Kaala", "Kaʻena Point Satellite Tracking Station|Kaena Point tracking station", "Opana Radar Site|Opana", "Camp Catlin", "Iroquois Point"]
+    ]
+  },
+  {
+    q: "Name a plant Polynesians brought to Hawaiʻi by canoe",
+    t: [
+      ["Kalo|taro", "Niu|coconut"],
+      ["ʻUlu|ulu|breadfruit", "Kī|ki|ti|ti leaf", "ʻUala|uala|sweet potato", "Maiʻa|maia|banana", "Kō|ko|sugarcane|sugar cane", "Kukui|candlenut"],
+      ["ʻAwa|awa|kava", "Noni|Indian mulberry", "Wauke|paper mulberry", "Ipu|bottle gourd|gourd", "ʻOhe|ohe|bamboo", "ʻŌhiʻa ʻai|ohia ai|mountain apple", "Uhi|yam"],
+      ["Pia|arrowroot|Polynesian arrowroot", "ʻŌlena|olena|turmeric", "ʻAwapuhi|awapuhi|shampoo ginger|wild ginger", "Hau|hau tree", "Milo|portia tree", "Kamani", "Kou"],
+      ["Hoi|bitter yam", "ʻApe|ape", "Pāʻihi|paihi", "ʻAuhuhu|auhuhu|fish poison plant"]
+    ]
+  },
+  {
+    q: "Name a tree that grows in Hawaiʻi",
+    t: [
+      ["Palm|palm tree|coconut palm|coconut tree", "Koa"],
+      ["ʻŌhiʻa|ohia|ʻōhiʻa lehua", "Banyan", "Plumeria", "Kukui", "Monkeypod"],
+      ["Hala|pandanus", "Kiawe", "Milo", "Wiliwili", "Sandalwood|ʻiliahi|iliahi", "Mango", "Kamani", "Rainbow eucalyptus|eucalyptus", "Norfolk pine|Cook pine", "Shower tree|rainbow shower", "Royal poinciana|flame tree|poinciana", "Jacaranda", "Breadfruit|ʻulu", "Avocado|pear", "African tulip"],
+      ["Māmane|mamane", "Naio", "Lama", "Loulu|Hawaiian fan palm", "Hau", "Kou", "Ironwood", "Albizia", "Strawberry guava|waiawī|waiawi", "Java plum|jambolan", "Octopus tree|umbrella tree|schefflera", "Christmas berry", "Autograph tree|copey", "Mahogany", "Silk oak", "Paperbark", "Tropical almond|false kamani", "Be-still tree", "Sausage tree", "Gold tree", "Cannonball tree"],
+      ["Kauila", "Koaiʻa|koaia", "Olopua", "Pāpala kēpau|papala kepau", "Alaheʻe|alahee", "Halapepe", "Kōlea|kolea", "Kōpiko|kopiko", "Pilo", "ʻŌlapa|olapa", "Uhiuhi", "Hōʻawa|hoawa", "Kokiʻo|kokio", "Hame", "Āulu|aulu", "Lonomea", "Nīoi|nioi", "Lapalapa", "Kalia", "Mānele|manele|soapberry"]
+    ]
+  },
+  {
+    q: "Name a word from the traditional Hawaiian land system",
+    t: [
+      ["Ahupuaʻa|ahupuaa", "Mauka"],
+      ["Makai", "Loʻi|loi|taro patch", "Moku", "Heiau", "Kuleana"],
+      ["ʻIli|ili", "ʻAuwai|auwai|irrigation ditch", "Loko iʻa|loko ia|fishpond", "Konohiki", "Māhele|mahele|Great Mahele", "Kahakai|beach", "Pali|cliff"],
+      ["Kula|upland plains", "Wao kele|rainforest", "Wao akua", "Wao kanaka", "Māla|mala|garden", "Kahawai|stream", "Muliwai|estuary", "Kīhāpai|kihapai", "Kalana", "Ahu|cairn", "Pūnāwai|punawai|spring"],
+      ["ʻIli kūpono|ili kupono", "Moʻo ʻāina|moo aina", "Paukū|pauku", "Lele", "Kuāuna|kuauna", "Poʻowai|poowai", "Kaiāulu|kaiaulu", "Koʻele|koele", "Mākāhā|makaha|fishpond gate", "Kuapā|kuapa|fishpond wall"]
+    ]
+  },
+  {
+    q: "Name a Hawaiʻi weather word or named wind or rain",
+    t: [
+      ["Trade winds|trades|trade wind", "Vog"],
+      ["Kona winds|Kona wind|Kona low|Kona", "Rainbow|ānuenue|anuenue", "Liquid sunshine", "Hurricane", "Tsunami"],
+      ["Hurricane Iniki|Iniki", "Hurricane Iwa|Iwa", "Hurricane Lane|Lane", "Ua|rain", "Makani|wind", "Snow|Mauna Kea snow", "Flash flood|flood", "Mist|ʻohu|ohu|noe", "Waterspout", "Brushfire|wildfire"],
+      ["Tuahine", "Waʻahila|waahila", "Kanilehua", "Kīpuʻupuʻu|kipuupuu", "Apuakea", "Pāʻūpili|paupili", "Kākea|kakea", "Kūkalahale|kukalahale", "Hurricane Dot|Dot", "Moonbow|night rainbow|ānuenue pō"],
+      ["Alaʻeli|alaeli", "Kahaukani", "Kili noe", "Kili ʻohu|kili ohu", "Pōʻaihale|poaihale", "Kulu pākakahi|kulu pakakahi", "Hukiheʻenehu|hukiheenehu", "Hoʻopala ʻōhiʻa|hoopala ohia", "Hoʻopuluhīnano|hoopuluhinano", "Kuāua|kuaua", "Līlīlehua|lililehua", "ʻUkiukiu|ukiukiu", "Naulu", "Kaiāulu|kaiaulu"]
+    ]
+  },
+  {
+    q: "Name a tool, weapon or object from old Hawaiʻi",
+    t: [
+      ["Surfboard|papa heʻe nalu|papa hee nalu", "Canoe|waʻa|waa"],
+      ["Poi pounder|pōhaku kuʻi ʻai|pohaku kui ai", "Fishhook|makau", "Kapa|tapa", "Feather cloak|ʻahu ʻula|ahu ula|feather cape", "Spear|ihe", "Net|ʻupena|upena|fishing net"],
+      ["Adze|koʻi|koi", "Calabash|ʻumeke|umeke", "Mahiole|feathered helmet|helmet", "Kāhili|kahili", "Lei niho palaoa|whale tooth pendant", "Shark tooth club|leiomano|shark tooth weapon", "Poi board|papa kuʻi ʻai|papa kui ai", "Lauhala mat|moena|mat", "Kōnane board|papamū|papamu"],
+      ["Hōlua sled|papa hōlua|holua sled", "ʻUlu maika stone|ulu maika", "ʻŌʻō|oo|digging stick", "Kapa beater|iʻe kuku|ie kuku", "Sling|maʻa|maa", "Pāhoa|pahoa|dagger", "Kūʻula|kuula|fishing shrine", "Kiʻi|kii|tiki", "Hale|thatched house|grass house", "Stone lamp|poho kukui|kukui lamp", "Feather lei|lei hulu"],
+      ["Kāpala|kapala|kapa stamp", "Kūpeʻe niho ʻīlio|dog tooth anklet", "Lāʻau pālau|laau palau|war club", "Pīkoi|pikoi", "Hoe|paddle", "ʻIako|iako", "Lūheʻe|luhee|octopus lure", "Hīnaʻi|hinai|fish trap", "Makaloa mat|makaloa"]
+    ]
+  },
+  {
+    q: "Name a traditional Hawaiian sport or game",
+    t: [
+      ["Surfing|heʻe nalu|hee nalu", "Canoe racing|paddling|outrigger"],
+      ["Kōnane|konane", "Hōlua|holua|lava sledding", "ʻUlu maika|ulu maika|Hawaiian bowling", "Lua|Hawaiian martial art", "Spear throwing|ʻōʻō ihe|oo ihe", "Bodysurfing|kaha nalu"],
+      ["Hākōkō|hakoko|wrestling", "Uma|pā uma|pa uma|wrist wrestling|arm wrestling", "Mokomoko|kuʻikuʻi|kuikui|boxing", "Kūkini|kukini|foot racing", "Lele kawa|cliff jumping", "Makahiki games|Makahiki", "Kite flying|lupe|lele lupe", "String figures|hei|cats cradle"],
+      ["Pūhenehene|puhenehene", "Loulou|finger pulling", "Kulakulaʻi|kulakulai|pushing contest", "Honuhonu", "Peʻepeʻe akua|peepee akua|hide and seek", "Lono mauli pau|rock paper scissors", "Pala ʻie|pala ie", "Lele koali|koali|swinging", "Moa pahee|pahee|dart sliding", "Kākālāʻau|kakalaau|spear fencing"],
+      ["Kilu", "ʻUme|ume", "Pūhene|puhene", "Keʻa pua|kea pua", "Kaupua"]
     ]
   }
 ];
