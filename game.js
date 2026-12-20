@@ -122,9 +122,29 @@ const narrow = matchMedia("(max-width: 640px)");
 const fitScene = () => document.querySelector("svg.scene").setAttribute("viewBox", narrow.matches ? "0 120 800 180" : "0 0 800 300");
 fitScene(); narrow.addEventListener?.("change", fitScene);
 
+// Public-domain Hawaiian classics, one short ʻukulele riff per question.
+// Notes are [MIDI pitch, beats]. Transcribed from public-domain sheet music:
+// Aloha ʻOe and Hawaiʻi Aloha from flutetunes.com MIDI; Hawaiʻi Ponoʻī from
+// "Favorite Hawaiian Songs"; Ke Kali Nei Au, Kaimana Hila and Na Lei O Hawaiʻi
+// from Charles E. King's "Hawaiian Melodies" (all published before 1930).
+const SONGS = [
+  { name: "Aloha ʻOe", by: "Queen Liliʻuokalani, 1878", bpm: 96, root: 56,
+    notes: [[63, .5], [65, 1], [68, 1], [73, 1.5], [65, .5], [63, 1], [68, 1], [72, 1.5]] },
+  { name: "Hawaiʻi Ponoʻī", by: "King Kalākaua and Henri Berger, 1874", bpm: 112, root: 55,
+    notes: [[71, 1], [71, 1], [71, 1], [71, 1.5], [69, .5], [69, 1], [74, 1], [69, 1], [72, 1], [72, 1.5], [71, .5], [71, 1]] },
+  { name: "Hawaiʻi Aloha", by: "Lorenzo Lyons, 1800s", bpm: 100, root: 57,
+    notes: [[64, .5], [69, .5], [73, .5], [73, .5], [74, .5], [73, .5], [73, .5], [69, .5], [69, .5], [66, .5], [64, 2]] },
+  { name: "Ke Kali Nei Au", by: "Charles E. King, 1926", bpm: 104, root: 63,
+    notes: [[67, 2], [70, 1], [62, 1], [63, 3], [68, 2], [72, 1], [68, 1], [67, 2], [70, 1], [72, 1], [70, 2]] },
+  { name: "Kaimana Hila", by: "Charles E. King, 1916", bpm: 92, root: 55,
+    notes: [[67, .5], [67, .5], [67, .5], [66, 1], [64, 1.5], [69, .25], [69, .25], [69, .5], [71, .5], [72, .5], [71, .5], [69, 1.5]] },
+  { name: "Na Lei O Hawaiʻi", by: "Charles E. King, 1915", bpm: 108, root: 65,
+    notes: [[72, 1.5], [72, .5], [72, 1.5], [72, .5], [72, 1], [72, 1.5], [70, .5], [69, .5], [67, .5], [62, 1.5], [62, .5], [64, 2], [65, 2]] }
+];
+
 // ---------- sound effects (all synthesized with Web Audio, no files) ----------
 const SFX = (() => {
-  let ac = null, master = null, noise = null;
+  let ac = null, master = null, noise = null, riffBus = null;
   const ctx = () => {
     if (!sound) return null;
     try {
@@ -180,6 +200,27 @@ const SFX = (() => {
     },
     float() { if (!ctx()) return; const t = ac.currentTime; [0, .18, .4].forEach((d, i) => osc("sine", 500 - i * 80, t + d, .05, .005, .1, 800 - i * 100)); osc("sine", 330, t + .2, .06, .02, .6, 220); },
     waves() { if (!ctx()) return; const t = ac.currentTime; hiss(t, 1.6, "lowpass", 300, 900, .14, .6); },
+    // Play a song's opening phrase on a plucked ʻukulele, over a soft strum of its home chord.
+    riff(song, delay = 0) {
+      if (!ctx()) return; this.stopRiff();
+      const bus = ac.createGain(); bus.gain.value = .85; bus.connect(master); riffBus = bus;
+      const hz = m => 440 * 2 ** ((m - 69) / 12), beat = 60 / song.bpm;
+      let t = ac.currentTime + .08 + delay;
+      const pl = (f, at, peak, len) => {
+        [[ "triangle", 1, peak ], [ "sine", 2, peak * .35 ], [ "sine", 3, peak * .12 ]].forEach(([ty, h, p]) => {
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.type = ty; o.frequency.value = f * h; env(g, at, p, .004, len / h);
+          o.connect(g).connect(bus); o.start(at); o.stop(at + len + .05);
+        });
+      };
+      [0, 4, 7, 12].forEach((iv, i) => pl(hz(song.root + iv), t + i * .03, .05, 1.2));
+      song.notes.forEach(([m, b]) => { pl(hz(m), t, .13, Math.min(1.4, b * beat + .35)); t += b * beat; });
+    },
+    stopRiff() {
+      if (!riffBus || !ac) return;
+      const b = riffBus; riffBus = null;
+      b.gain.setTargetAtTime(.0001, ac.currentTime, .08); setTimeout(() => b.disconnect(), 600);
+    },
     strum(chord = [392, 262, 330, 440], delay = 0) { if (!ctx()) return; const t = ac.currentTime + delay; chord.forEach((f, i) => pluck(f, t + i * .035)); },
     island() { this.strum([392, 262, 330, 440], .7); this.strum([392, 294, 349, 494], 1.15); },
     finale(perfect) { this.strum(); this.strum([392, 247, 294, 392], .45); this.strum([392, 262, 330, 523], .9); if (perfect) this.pu((ac?.currentTime || 0) + 1.5); }
@@ -217,6 +258,9 @@ function renderPrompt() {
   show("play");
   $("pNum").textContent = `${S.practice ? "Practice · " : ""}${S.i + 1} of ${PER_GAME}`;
   $("pQ").textContent = P[pi].q;
+  const song = SONGS[(S.i + S.day) % SONGS.length];
+  $("pSong").textContent = `♪ ${song.name} · ${song.by}`;
+  SFX.riff(song, S.i === 0 ? 1.5 : 0); // let the opening pū finish first
   $("hint").textContent = "";
   S.tried = S.tried || [];
   drawTried();
@@ -249,6 +293,7 @@ function submit(e) {
 
 function finishPrompt(m) {
   clearInterval(timer);
+  SFX.stopRiff();
   S.results.push({ p: S.order[S.i], tier: m ? m.tier : -1, answer: m ? m.show : null, timeUp: !m && left <= 0 });
   S.tried = [];
   S.i++;

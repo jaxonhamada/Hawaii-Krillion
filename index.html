@@ -51,6 +51,7 @@ main{max-width:720px;margin:-40px auto 0;padding:0 16px 60px;position:relative;z
 .bar{height:10px;background:#244a5a;margin-top:18px}
 .bar i{display:block;height:100%;background:var(--gold);width:100%;transition:width .25s linear}
 .bar.low i{background:var(--lehua)}
+.song{margin-top:10px;font-size:14px;color:var(--mute)}
 
 .tiers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0 0}
 .tier{padding:8px 4px 6px;text-align:center;color:var(--cream)}
@@ -257,6 +258,7 @@ footer{text-align:center;color:#7fa3ab;font-size:13px;padding:0 16px 30px}
       <div class="meta"><span id="pNum">1 of 7</span><span id="pClock">30s</span></div>
       <h2 id="pQ">Prompt</h2>
       <div class="bar" id="pBar"><i></i></div>
+      <div class="song" id="pSong" aria-live="off"></div>
     </div>
     <form class="ans" id="ansForm" autocomplete="off">
       <input id="ansIn" type="text" placeholder="Type an answer" aria-label="Your answer" autocapitalize="off" spellcheck="false" enterkeyhint="go">
