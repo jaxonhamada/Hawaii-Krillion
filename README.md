@@ -1,13 +1,13 @@
-# Makai: daily Hawaiʻi trivia
+# Kamaʻāina: daily Hawaiʻi trivia
 
-A daily rarity trivia game about Hawaiʻi, in the spirit of Krillion. You get 7 prompts, 30 seconds each. Type any answer that fits; wrong guesses are free. After each answer it sinks into the ocean: the rarer it is, the deeper it goes. Your points sail a waʻa (voyaging canoe) up the island chain, and your final score is the island you reach.
+A daily rarity trivia game about Hawaiʻi, in the spirit of Krillion. You get 7 prompts, 30 seconds each. Type any answer that fits; wrong guesses are free. After each answer, the camera follows it down through the ocean like Krillion, past depth markers and Hawaiʻi ocean facts. The rarer it is, the deeper it sinks (10 m per point). Your total points sail a waʻa (voyaging canoe) from Hawaiʻi Island west up the chain, and your final score is the island you reach.
 
 | Tier | Animal | Points | Depth |
 | --- | --- | --- | --- |
-| Iʻa | reef fish | 10 | 20 m |
-| Heʻe | octopus | 30 | 120 m |
-| Honu | sea turtle | 60 | 290 m |
-| Koholā | humpback whale | 85 | 600 m |
+| Iʻa | reef fish | 10 | 100 m |
+| Heʻe | octopus | 30 | 300 m |
+| Honu | sea turtle | 60 | 600 m |
+| Koholā | humpback whale | 85 | 850 m |
 | Manō | shark | 100 | 1,000 m |
 
 | Points | Island reached |
@@ -25,9 +25,9 @@ A daily rarity trivia game about Hawaiʻi, in the spirit of Krillion. You get 7 
 
 ## Files
 
-- `index.html`: layout, colours and the island-chain scene (inline SVG)
-- `game.js`: game logic, including the daily prompt pick, answer matching, timer, the sinking animation, the voyage, scoring and streaks. The tiers and islands are the `TIERS` and `ISLANDS` arrays at the top.
-- `prompts.js`: the prompt bank. Each prompt lists answers in five tiers, common to rare. `"Display|alias|alias"` adds spellings. Matching ignores case, ʻokina, macrons and punctuation, and forgives a small typo on longer names.
+- `index.html`: layout, colours, niho manō patterns, petroglyphs and the island-chain scene (inline SVG)
+- `game.js`: game logic, including the daily prompt pick, answer matching, timer, the dive animation (`buildWorld`, `renderReveal`), the voyage, scoring and streaks. The tiers and islands are the `TIERS` and `ISLANDS` arrays at the top.
+- `prompts.js`: the prompt bank, 45 prompts. Each prompt lists answers in five tiers, common to rare. `"Display|alias|alias"` adds spellings. Matching ignores case, ʻokina, macrons and punctuation, and forgives a small typo on longer names.
 
 ## Run it
 

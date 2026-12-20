@@ -1,6 +1,6 @@
-// Prompt bank for Mauka.
+// Prompt bank for Kamaʻāina.
 // Each prompt has five answer tiers, from most common to rarest:
-//   [0] Myna 10 · [1] Nēnē 30 · [2] Honu 60 · [3] Koholā 85 · [4] Menehune 100
+//   [0] Iʻa 10 · [1] Heʻe 30 · [2] Honu 60 · [3] Koholā 85 · [4] Manō 100
 // Each answer is "Display name|alias|alias". Matching ignores case, ʻokina,
 // macrons, punctuation and spacing, and forgives a small typo on long names.
 window.PROMPTS = [
@@ -272,6 +272,197 @@ window.PROMPTS = [
       ["Andy Irons", "Bruce Irons", "Sunny Garcia", "Jamie OʻBrien", "Rell Sunn", "Laird Hamilton", "Makua Rothman", "Derek Ho", "Michael Ho", "Mason Ho", "Gerry Lopez", "Moana Jones Wong|Moana Jones"],
       ["Clyde Aikau", "Rabbit Kekai", "George Freeth", "Brian Keaulana", "Buffalo Keaulana", "Dane Kealoha", "Keala Kennelly", "Ezekiel Lau", "Coco Ho", "Seth Moniz", "Barry Kanaiaupuni", "Brock Little", "Kalani Robb", "Fred Patacchia"],
       ["Joey Cabell", "Ben Aipa", "Reno Abellira", "Larry Bertlemann", "Eddie Rothman", "Shawn Briley", "Billy Kemper", "Ian Walsh", "Shane Dorian", "Nathan Florence", "Ivan Florence", "Pancho Sullivan", "Myles Padaca", "Liam McNamara", "Wendell Aoki"]
+    ]
+  },
+
+  // ───────────── Added from the December 2026 research pass ─────────────
+  // ───────────── PIDGIN & LANGUAGE ─────────────
+  {
+    q: "Name a Pidgin word or phrase",
+    t: [
+      ["Da kine|dakine", "Brah|bruddah|braddah|bra|bradda", "Howzit"],
+      ["Grindz|grinds", "Choke", "Shoots|shoot", "Pau hana", "Broke da mouth|broke the mouth|broke da mout", "Slippahs|slippers|slippas|rubbah slippahs", "Bumbye|bumbai"],
+      ["Talk story", "Chicken skin", "Stink eye", "Li dat|lidat|l'dat|like dat", "Small kine", "Hamajang", "Rajah dat|roger dat", "Coconut wireless", "Chee hoo|cheehoo", "Hawaiian time", "Aunty|auntie", "Unko|uncle", "Mo bettah|mo betta|more better", "Garans|garans ballbarans|guarans", "Ho brah"],
+      ["Kanak attack|kanaks", "Hanabata|hanabata days", "Irrah|irrahz", "Bachi", "Shishi", "Bocha|bocha time", "Chance 'em|chance um|chance em", "Bodda you|bodda you or wat", "Junk", "Cockaroach|cockaroached", "Geev um|geev 'em", "Try wait", "No can", "Nah nah nah", "Green bottles", "Mento", "Fut"],
+      ["Bolo head", "Bambucha|banbucha", "Pilau", "Kolohe", "Pupule", "Kapakahi", "Hemo", "Tita", "Moke", "Menpachi eyes|mempachi eyes", "Laydahs|latahs|laters", "Ainokea|ai no kea|I no care", "Kay den|k den|okay den", "Sistah|sista", "Fo real kine", "Make die dead", "Lickens|lickins", "Kaukau tin|kau kau tin", "Stay go", "Whatevahs|whatevas"]
+    ]
+  },
+  {
+    q: "Name a Hawaiian greeting or phrase",
+    t: [
+      ["Aloha", "Mahalo"],
+      ["Mele Kalikimaka", "Aloha kakahiaka", "E komo mai", "A hui hou", "Mahalo nui loa|mahalo nui", "Hauʻoli Makahiki Hou|hauoli makahiki hou"],
+      ["Aloha au iā ʻoe|aloha au ia oe", "Hana hou", "ʻAʻole pilikia|aole pilikia", "Aloha nui loa", "Hauʻoli lā hānau|hauoli la hanau", "Pehea ʻoe|pehea oe", "Aloha ahiahi", "Mālama pono|malama pono|e malama pono"],
+      ["Maikaʻi|maikai|maikaʻi nō", "Aloha awakea", "E kala mai|e kala mai iaʻu", "Ua mau ke ea o ka ʻāina i ka pono|ua mau ke ea", "Hoʻomaikaʻi|hoomaikai", "ʻO wai kou inoa|o wai kou inoa", "Pōmaikaʻi|pomaikai", "A hui hou kākou|a hui hou kakou", "Aloha ʻoe|aloha oe", "Hele mai", "Ke Akua pū|ke akua pu"],
+      ["ʻAʻohe hana nui ke alu ʻia|aohe hana nui ke alu ia", "I ka wā ma mua, ka wā ma hope|i ka wa ma mua ka wa ma hope", "ʻIke aku, ʻike mai|ike aku ike mai", "He aliʻi ka ʻāina|he alii ka aina", "E ola mau ka ʻōlelo Hawaiʻi|e ola mau", "Holo mua|e holo mua", "Kūlia i ka nuʻu|kulia i ka nuu", "Aloha kekahi i kekahi", "Pehea kou lā|pehea kou la", "E kipa mai", "Ua ola loko i ke aloha|ua ola loko", "Lawe i ka maʻalea|lawe i ka maalea", "ʻAʻohe pau ka ʻike i ka hālau hoʻokahi|aohe pau ka ike", "Hoʻi hou|hoi hou", "Mahalo ke Akua"]
+    ]
+  },
+  {
+    q: "Name a color in Hawaiian",
+    t: [
+      ["ʻUlaʻula|ulaula|ʻula|ula"],
+      ["Melemele", "ʻEleʻele|eleele", "Keʻokeʻo|keokeo"],
+      ["ʻŌmaʻomaʻo|omaomao", "Uliuli", "Poni"],
+      ["Polū|polu", "ʻAlani|alani", "ʻĀkala|akala", "Hinahina", "ʻŌlenalena|olenalena"],
+      ["Mākuʻe|makue", "Kea", "Kalakoa", "Lenalena", "ʻĀhinahina|ahinahina", "Uli", "Hiwa", "Pāʻele|paele"]
+    ]
+  },
+  {
+    q: "Name a body part in Hawaiian",
+    t: [
+      ["ʻŌkole|okole"],
+      ["ʻŌpū|opu", "Lima", "Wāwae|wawae", "Maka", "Ihu", "Puʻuwai|puuwai"],
+      ["Poʻo|poo", "Waha", "Niho", "Lauoho", "Pepeiao", "Naʻau|naau", "Kua"],
+      ["Kuli", "ʻĀʻī|ai", "Umauma", "Manamana lima|manamana", "Papālina|papalina", "Lehelehe", "Alelo", "Poʻohiwi|poohiwi", "Iwi", "Piko", "Lae"],
+      ["Kuʻemaka|kuemaka", "Lihilihi", "ʻAuwae|auwae", "Kuʻekuʻe|kuekue|kuʻekuʻe lima", "Ate", "Akemāmā|akemama", "Kikala", "Manamana wāwae|manamana wawae", "Poho lima", "Kuʻekuʻe wāwae|kuekue wawae", "Maiʻuʻu|maiuu"]
+    ]
+  },
+
+  // ───────────── CULTURE ─────────────
+  {
+    q: "Name a Hawaiian instrument or hula implement",
+    t: [
+      ["ʻUkulele|ukulele|uke"],
+      ["Ipu|gourd drum", "Steel guitar|kīkā kila|kika kila", "Slack key guitar|slack key|kī hōʻalu|ki hoalu", "Pahu|drum", "Pū|conch|conch shell"],
+      ["ʻUliʻuli|uliuli|feather gourd rattle", "Pūʻili|puili|bamboo rattle", "Kālaʻau|kalaau|rhythm sticks", "ʻIliʻili|iliili|stones|pebbles", "Ipu heke|double gourd"],
+      ["ʻOhe hano ihu|ohe hano ihu|nose flute", "ʻUkēkē|ukeke|musical bow", "Pūniu|puniu|knee drum", "Pahu heiau", "Kāʻekeʻeke|kaekeeke|bamboo pipes|stamping tubes", "Kūpeʻe|kupee|anklets"],
+      ["ʻŪlili|ulili|gourd whirligig", "Niau kani|jaw harp", "Hōkiokio|hokiokio|gourd whistle", "Kīkā|kika|guitar", "Bass|upright bass|washtub bass", "Taropatch|taro patch fiddle", "Pū ʻohe|pu ohe|bamboo trumpet"]
+    ]
+  },
+  {
+    q: "Name a holiday, festival or celebration in Hawaiʻi",
+    t: [
+      ["Aloha Festivals|Aloha Week", "Merrie Monarch|Merrie Monarch Festival"],
+      ["Lei Day|May Day", "King Kamehameha Day|Kamehameha Day", "Prince Kūhiō Day|Kuhio Day", "Statehood Day|Admission Day|Admissions Day", "Makahiki"],
+      ["Bon dance|Obon|Bon festival|bon odori", "Lantern Floating|Toro nagashi", "Girls' Day|Hinamatsuri", "Boys' Day|Kodomo no hi|Childrens Day", "Chinese New Year|Lunar New Year", "Honolulu Festival", "Punahou Carnival", "Kona Coffee Festival|Kona Coffee Cultural Festival", "Hawaiʻi Food and Wine Festival|Food and Wine Festival"],
+      ["Narcissus Festival", "Okinawan Festival", "Prince Lot Hula Festival|Prince Lot", "Queen Liliʻuokalani Keiki Hula|Keiki Hula", "King Kamehameha Hula Competition", "Pan-Pacific Festival|Pan Pacific Festival", "Duke's OceanFest|Duke Kahanamoku OceanFest|OceanFest", "Made in Hawaiʻi Festival|Made in Hawaii Festival", "Hawaiʻi International Film Festival|HIFF", "ʻUkulele Festival|International Ukulele Festival", "Slack Key Festival|Slack Key Guitar Festival", "Lā Kūʻokoʻa|La Kuokoa|Hawaiian Independence Day", "Lā Hoʻihoʻi Ea|La Hoihoi Ea|Sovereignty Restoration Day", "Kamehameha Day Parade|Floral Parade"],
+      ["Ka Hae Hawaiʻi Day|Hawaiian Flag Day", "Queen Liliʻuokalani's Birthday|Liliuokalani Day", "Eō e Emalani|Emalani Festival", "Hāmākua Sugar Days|Sugar Days", "Kōloa Plantation Days|Koloa Plantation Days", "Lānaʻi Pineapple Festival|Pineapple Festival", "Mokihana Festival|Kauai Mokihana Festival", "Heiva I Kauaʻi|Heiva", "Kaʻū Coffee Festival|Kau Coffee Festival", "Ka Hula Piko|Molokai Ka Hula Piko", "Hoʻokuʻikahi|Hookuikahi", "Korean Festival", "Waimea Cherry Blossom Festival|Cherry Blossom Festival", "Mochitsuki|mochi pounding", "Kauaʻi Chocolate and Coffee Festival", "Hawaiʻi Island Festival of Birds", "Rizal Day", "Flores de Mayo|Santacruzan"]
+    ]
+  },
+  {
+    q: "Name an ethnic group that shaped local culture in Hawaiʻi",
+    t: [
+      ["Native Hawaiian|Hawaiian|Kanaka Maoli|Kānaka", "Japanese"],
+      ["Chinese", "Filipino", "Portuguese", "Korean", "Samoan"],
+      ["Okinawan|Uchinanchu", "Puerto Rican|Borinkee|Boricua", "Tongan", "Haole|Caucasian", "Vietnamese", "Micronesian"],
+      ["Chuukese", "Marshallese", "Tahitian", "Thai", "Laotian", "Spanish", "African American|Black", "Mexican|vaquero", "Ilocano"],
+      ["Visayan|Bisaya", "Pohnpeian", "Kosraean", "Palauan", "Yapese", "Norwegian", "German", "Russian", "Fijian", "Māori|Maori", "Azorean|Madeiran", "Cantonese|Punti", "Hakka", "Tagalog", "Marquesan", "Gilbertese|I-Kiribati", "Tuvaluan", "Rotuman", "Cape Verdean", "Scottish"]
+    ]
+  },
+  {
+    q: "Name a crop or industry from Hawaiʻi's history",
+    t: [
+      ["Sugar|sugarcane|sugar cane", "Pineapple"],
+      ["Tourism", "Coffee|Kona coffee", "Taro|kalo", "Macadamia nuts|mac nuts|macadamia", "Whaling"],
+      ["Ranching|cattle|paniolo", "Sandalwood|ʻiliahi|iliahi", "Military|defense", "Rice", "Fishing|tuna|aku", "Papaya", "Fishponds|loko iʻa|loko ia", "Bananas|banana"],
+      ["Seed corn|seed crops|GMO corn", "Cacao|chocolate", "Flowers|orchids|anthurium|cut flowers", "Ginger", "Salt|paʻakai|Hawaiian salt", "Cotton", "Tobacco", "Vanilla", "Honey|bees|beekeeping", "Tea", "Dairy", "Sweet potato|ʻuala|uala", "Breadfruit|ʻulu|ulu"],
+      ["Pulu|tree fern fiber", "Rubber|Nāhiku rubber", "Guano", "Wheat", "Potatoes|Kula potatoes|Irish potatoes", "Sisal", "Hides|tallow", "ʻAwa|kava|awa", "Noni", "Silk", "Lumber|koa logging", "Canning|cannery", "Rum|distilling", "Pineapple canning|Dole cannery", "Algae|spirulina"]
+    ]
+  },
+  {
+    q: "Name something connected to Polynesian voyaging",
+    t: [
+      ["Hōkūleʻa|hokulea", "Canoe|waʻa|wa'a|voyaging canoe"],
+      ["Wayfinding|navigation|star navigation|celestial navigation", "Mau Piailug|Mau|Papa Mau", "Nainoa Thompson|Nainoa", "Tahiti", "Stars|hōkū|hoku"],
+      ["Polynesian Voyaging Society|PVS", "Eddie Aikau", "Hikianalia", "Star compass", "Double-hulled canoe|kaulua", "Outrigger|ama", "Marquesas", "Swells|ocean swells", "Kahiki"],
+      ["Hawaiʻiloa|hawaiiloa", "Makaliʻi|makalii", "Mālama Honua|malama honua", "Kealaikahiki", "Hōkūpaʻa|hokupaa|North Star|Polaris", "Moananuiākea|moananuiakea", "Ben Finney", "Herb Kāne|Herb Kane|Herb Kawainui Kane", "Raʻiatea|Raiatea", "Hoe uli|steering paddle", "Crab claw sail|sail|lā"],
+      ["Alingano Maisu", "Moʻokiha o Piʻilani|mookiha", "Nāmāhoe|namahoe", "Iosepa", "Satawal", "Taputapuātea|taputapuatea", "Kālepa Baybayan|Kalepa Baybayan", "Bruce Blankenfeld", "Chad Baybayan", "Shorty Bertelmann", "Clay Bertelmann", "Hōkūleʻa 1976|1976 voyage", "Makaliʻi constellation|Pleiades", "Hānaiakamalama|Southern Cross", "Manaiakalani"]
+    ]
+  },
+
+  // ───────────── SPORTS ─────────────
+  {
+    q: "Name a sporting event held in Hawaiʻi",
+    t: [
+      ["Ironman|Ironman World Championship|Kona Ironman", "Pipe Masters|Pipeline Masters|Billabong Pipe Masters"],
+      ["Honolulu Marathon", "The Eddie|Eddie Aikau|Eddie Aikau Invitational", "Sony Open|Sony Open in Hawaii", "Hawaiʻi Bowl|Hawaii Bowl", "Triple Crown of Surfing|Vans Triple Crown|Triple Crown", "Pro Bowl"],
+      ["Maui Invitational", "Molokaʻi Hoe|Molokai Hoe", "Nā Wahine O Ke Kai|Na Wahine O Ke Kai", "The Sentry|Sentry Tournament of Champions|Tournament of Champions", "Diamond Head Classic", "Great Aloha Run", "Haleʻiwa Pro|Hawaiian Pro|Haleiwa Pro", "Sunset Pro|Vans World Cup|World Cup of Surfing", "Rainbow Classic"],
+      ["Molokaʻi 2 Oʻahu|M2O|Molokai 2 Oahu", "Queen Liliʻuokalani Canoe Race|Liliuokalani Canoe Race", "Xterra|Xterra World Championship", "Kauaʻi Marathon|Kauai Marathon", "Ironman 70.3 Honu|Honu Half|Honu 70.3", "Duke's OceanFest|OceanFest", "Parker Ranch Rodeo|Fourth of July Rodeo", "Hula Bowl", "Mitsubishi Electric Championship|Hualalai Championship", "Transpac|Transpacific Yacht Race"],
+      ["Lotte Championship|LPGA Lotte", "Hawaiian International Billfish Tournament|HIBT", "Big Island International Marathon", "Run to the Sun", "Waikīkī Roughwater Swim|Roughwater Swim", "Hanalei Bay Swim Challenge", "Kaʻū Coffee Trail Run", "Great Waikoloa Rubber Duckie Race|Rubber Duckie Race", "Molokaʻi Holokai|Maui to Molokai Challenge", "Kona Coffee Half Marathon", "Aloha Fun Ride", "Ford Island Bridge Run", "Turkey Trot"]
+    ]
+  },
+  {
+    q: "Name a pro athlete from Hawaiʻi (not a surfer)",
+    t: [
+      ["Marcus Mariota|Mariota", "Tua Tagovailoa|Tua|Tagovailoa"],
+      ["Shane Victorino|Victorino|Flyin Hawaiian", "Max Holloway|Holloway", "BJ Penn|B.J. Penn", "Manti Teʻo|Manti Te'o|Teo", "Michelle Wie|Wie|Michelle Wie West", "Akebono|Chad Rowan"],
+      ["Kurt Suzuki|Suzuki", "Kolten Wong", "Konishiki|Salevaa Atisanoe", "Musashimaru|Fiamalu Penitani", "DeForest Buckner|Buckner", "Olin Kreutz|Kreutz", "Benny Agbayani|Agbayani", "Bryan Clay", "Isiah Kiner-Falefa|IKF|Kiner-Falefa"],
+      ["Sid Fernandez|El Sid", "Ron Darling", "Takamiyama|Jesse Kuhaulua", "Kaʻimi Fairbairn|Kaimi Fairbairn|Fairbairn", "Max Unger|Unger", "Tyson Alualu|Alualu", "Jesse Sapolu|Sapolu", "Russ Francis", "Mosi Tatupu|Tatupu", "Dominic Raiola|Raiola", "Kirby Yates", "Mike Lum", "Lenn Sakata|Sakata", "Brad Tavares|Tavares", "Clay Stanley", "Kila Kaʻaihue|Kila Kaaihue|Kaaihue", "Natasha Kai"],
+      ["Mark Tuinei|Tuinei", "Kurt Gouveia|Gouveia", "Ashley Lelie|Lelie", "Chad Owens", "Kimo von Oelhoffen|von Oelhoffen", "Maʻa Tanuvasa|Maa Tanuvasa|Tanuvasa", "Al Harris", "Samson Satele|Satele", "Charlie Hough|Hough", "Tyler Yates", "Joey Meyer", "Kamalei Correa", "Kamu Grugier-Hill|Grugier-Hill", "Wayne Hunter", "Itula Mili|Mili", "Chris Naeole|Naeole", "Adrian Murrell|Murrell", "Shawn Lauvao|Lauvao", "Kealoha Pilares|Pilares", "Rich Miano|Miano", "Yancy Medeiros", "Kani Kauahi", "Vince Manuawai|Manuawai", "Hauʻoli Kikaha|Hauoli Kikaha|Kikaha", "Robyn Ah Mow|Robyn Ah Mow-Santos"]
+    ]
+  },
+  {
+    q: "Name something about University of Hawaiʻi sports",
+    t: [
+      ["Rainbow Warriors|Warriors", "Rainbow Wahine|Wahine"],
+      ["Aloha Stadium", "Stan Sheriff Center|Stan Sheriff|SSC", "Colt Brennan|Brennan", "Sugar Bowl", "Volleyball|Wahine volleyball"],
+      ["June Jones", "Timmy Chang", "Dave Shoji|Shoji", "Bows|Rainbows", "Les Murakami Stadium|Murakami Stadium", "Ching Complex|Clarence T.C. Ching|Ching Field", "Nick Rolovich|Rolovich|Rolo", "Hawaiʻi Bowl|Hawaii Bowl", "Run and shoot"],
+      ["Vili|Vili the Warrior", "Davone Bess|Bess", "Haʻa|haa", "Riley Wallace", "Rainbow Classic", "Jason Rivers", "Charlie Wade", "Robyn Ah Mow|Ah Mow", "Ashley Lelie", "Mike Wilton", "Laura Beeman", "Men's volleyball title|NCAA volleyball title|back to back titles", "Bob Wagner", "Dick Tomey"],
+      ["Les Murakami", "Rich Miano", "Ryan Grice-Mullen", "Fab Five|Fabulous Five", "Bobby Nash", "Larry Price", "Mark Tuinei", "Klum Gym|Klum Gymnasium", "Cooke Field", "Duke Kahanamoku Aquatic Complex|Duke pool", "Waipiʻo Peninsula Soccer Stadium|Waipio", "Rainbow Wahine Softball Stadium", "Ken Niumatalolo"]
+    ]
+  },
+  {
+    q: "Name a high school in Hawaiʻi",
+    t: [
+      ["Punahou", "Kamehameha|Kamehameha Schools|Kams|Kamehameha Kapālama|Kapalama"],
+      ["Saint Louis|St Louis|St. Louis", "ʻIolani|Iolani", "Kahuku", "Mililani", "Farrington"],
+      ["Roosevelt", "McKinley", "Kalani", "Kaiser", "Moanalua", "Castle", "Kailua", "Kaimukī|Kaimuki", "Leilehua", "Waipahu", "Campbell", "Damien", "Mid-Pacific|Mid Pac|MidPac", "Hilo High|Hilo", "Baldwin", "Maui High"],
+      ["Kapolei", "Waiʻanae|Waianae", "Nānākuli|Nanakuli", "Radford", "ʻAiea|Aiea", "Pearl City", "Kalāheo|Kalaheo", "Waialua", "Sacred Hearts|Sacred Hearts Academy", "Saint Andrew's Priory|Priory|St Andrews", "Maryknoll", "Hawaiʻi Baptist Academy|HBA", "Lahainaluna", "King Kekaulike", "Kealakehe", "Konawaena", "Waiākea|Waiakea", "Kapaʻa|Kapaa", "Kauaʻi High|Kauai High", "Hawaiʻi Preparatory Academy|HPA|Hawaii Prep", "Seabury Hall", "Kamehameha Maui", "Kamehameha Hawaiʻi|Kamehameha Hawaii|Kamehameha Keaʻau", "Pac-Five|Pac Five"],
+      ["Honokaʻa|Honokaa", "Kohala", "Kaʻū|Kau", "Pāhoa|Pahoa", "Keaʻau|Keaau", "Waimea High", "Molokaʻi High|Molokai", "Lānaʻi High|Lanai", "Island Pacific Academy|IPA", "Le Jardin|Le Jardin Academy", "Hanalani", "Hawaiian Mission Academy", "Olomana", "Kanu o ka ʻĀina|Kanu", "Hālau Kū Māna|Halau Ku Mana", "Kua o ka Lā|Kua o ka La", "Parker School", "Saint Joseph|St Joseph", "Island School", "Maui Preparatory Academy|Maui Prep", "Saint Anthony|St Anthony", "Hāna|Hana High", "Hakipuʻu Learning Center|Hakipuu"]
+    ]
+  },
+
+  // ───────────── FOOD ─────────────
+  {
+    q: "Name a restaurant or food spot in Hawaiʻi",
+    t: [
+      ["Zippy's|Zippys", "L&L|L&L Hawaiian Barbecue|L and L|L&L Drive-Inn"],
+      ["Leonard's|Leonard's Bakery|Leonards", "Rainbow Drive-In|Rainbow Drive In", "Matsumoto|Matsumoto Shave Ice", "Giovanni's|Giovanni's Shrimp Truck|Giovannis", "Ted's Bakery|Teds"],
+      ["Helena's|Helena's Hawaiian Food", "Liliha Bakery|Liliha", "Ono Seafood", "Duke's|Duke's Waikiki", "Marukame|Marukame Udon", "Cafe 100", "Mama's Fish House|Mamas Fish House", "Highway Inn", "Side Street Inn|Side Street", "Kono's|Konos", "Island Snow", "Waiola|Waiola Shave Ice", "Kamehameha Bakery", "Yummy|Yummy Korean BBQ", "Teddy's|Teddy's Bigger Burgers"],
+      ["Nico's|Nico's Pier 38|Nicos", "Fort Ruger Market|Ruger Market", "Hamura Saimin|Hamura's|Hamuras", "Puka Dog", "Tanioka's|Taniokas", "Alicia's Market|Alicias", "Fukuya", "Pioneer Saloon", "Ken's House of Pancakes|Ken's", "Tex Drive In|Tex", "Pipeline Bakeshop|Pipeline Bakery", "Kahuku shrimp truck|Fumi's|Romy's|Kahuku shrimp", "Uncle Clay's|Uncle Clay's House of Pure Aloha", "Masa & Joyce|Masa and Joyce", "Kakaʻako Kitchen|Kakaako Kitchen", "Big City Diner", "Mitsu-Ken|Mitsuken", "Shimazu|Shimazu Shave Ice", "Ige's|Iges"],
+      ["Waiāhole Poi Factory|Waiahole Poi Factory", "Sugoi|Sugoi Bistro", "Kahai Street Kitchen", "Hawaiian Style Cafe", "Tamashiro Market", "Fatboy's|Fatboys", "Ethel's Grill|Ethels", "Sam Sato's|Sam Satos", "Komoda|Komoda Store|Komoda Bakery", "Two Ladies Kitchen", "Kanemitsu Bakery|Kanemitsu|Molokai hot bread", "Cafe Pesto", "Da Poke Shack", "Nisshodo|Nisshodo Candy", "Ono Hawaiian Foods", "Mitsuba|Mitsuba Delicatessen", "Kim Chee II|Kim Chee 2", "Sing Cheong Yuan|Sing Cheong", "Royal Kitchen", "Gulick Delicatessen|Gulick Deli", "Kaimukī Superette|Kaimuki Superette"]
+    ]
+  },
+  {
+    q: "Name a shave ice flavor or topping",
+    t: [
+      ["Strawberry", "Rainbow"],
+      ["Li hing mui|li hing", "Ice cream|vanilla ice cream|ice cream bottom", "Mochi|mochi balls", "Lilikoʻi|lilikoi|passion fruit", "Blue raspberry|blue vanilla|blue", "Snow cap|condensed milk|sweetened condensed milk", "Coconut"],
+      ["Azuki|azuki beans|adzuki|red bean|sweet bean", "Guava", "Lychee|lichee|litchi", "Mango", "Pineapple", "Cherry", "Grape", "Haupia", "Banana", "POG|passion orange guava"],
+      ["Lemon-lime|lemon lime", "Root beer", "Cotton candy", "Bubblegum|bubble gum", "Tiger's blood|tigers blood", "Watermelon", "Green tea|matcha", "Ume|plum|li hing plum", "Dragon fruit|pitaya", "Kiwi", "Orange", "Lime", "Lemon"],
+      ["Ube", "Kona coffee|coffee", "Pickled mango|pickle mango", "Yuzu", "Calamansi|kalamansi", "Taro|kalo", "Boba|tapioca", "Chocolate", "Kinako", "Hi-Chew", "Vanilla", "Creamsicle", "Mochi crunch|arare", "Gummy bears|gummies", "Leche flan", "Hibiscus", "Honey", "Rose", "Sarsaparilla"]
+    ]
+  },
+  {
+    q: "Name a crack seed or local snack",
+    t: [
+      ["Li hing mui|li hing", "Arare|kakimochi|mochi crunch"],
+      ["Maui onion chips|Maui chips|Kitch'n Cook'd", "Saloon pilot|saloon pilot crackers", "Rock salt plum", "Li hing mango|seedless li hing mango", "Macadamia nuts|mac nuts|macnuts", "Furikake chex|furikake mix|furikake popcorn"],
+      ["Sweet sour mango", "Lemon peel|li hing lemon peel", "Dried cuttlefish|cuttlefish|ika|dried squid|shredded squid", "Shortbread cookies|shortbread", "Taro chips", "Chocolate macadamia nuts|mac nut chocolates", "Hurricane popcorn", "Boiled peanuts", "Pickled mango"],
+      ["Wet li hing mango|wet mango", "See mui", "Cherry seed", "Sweet ginger|ginger", "Senbei|sembei", "Iso peanuts", "Coconut candy", "Sweet sour prune|li hing prune", "Dried aku", "Teri beef jerky|beef jerky", "Dried ʻōpae|dried opae|dried shrimp", "Korean seaweed|nori|kim", "Okaki"],
+      ["Li hing gummy bears|li hing gummies", "Rock salt lemon", "Li hing apple|apple li hing", "Pickled pineapple|li hing pineapple", "Hawaiian salt|paʻakai|alaea salt", "Wet lemon peel", "Seedless prune", "Arare popcorn|kakimochi popcorn", "Ginger candy", "Sweet sour cherry", "Coco puffs", "Shrimp chips", "Ika jerky|squid jerky", "Ahi jerky", "Ogo|limu ogo|pickled ogo", "Dried persimmon|hoshigaki", "Kanten", "Okazu"]
+    ]
+  },
+  {
+    q: "Name a brand or product made in Hawaiʻi",
+    t: [
+      ["Hawaiian Sun", "Kona coffee"],
+      ["Kona Brewing|Kona Big Wave|Big Wave|Longboard", "Big Island Candies", "Hawaiian Host|Hawaiian Host chocolates", "Aloha Shoyu", "Mauna Loa|Mauna Loa macadamia", "Hawaiian Airlines", "Maui Style chips|Maui Style"],
+      ["Diamond Bakery|Diamond Bakery crackers", "Crazy Shirts", "Hilo Hattie", "Local Motion", "Kauaʻi Kookie|Kauai Kookie", "Noh Foods|Noh", "Lion Coffee", "Honolulu Cookie Company|Honolulu Cookie", "Maui Brewing|Maui Brewing Co", "Hawaiian Springs", "ABC Stores|ABC", "Hawaiian Kettle chips|Hawaiian chips", "Kitch'n Cook'd|Kitchn Cookd"],
+      ["Reyn Spooner|Reyn's|Reyns", "Kahala|Kahala shirts", "Sig Zane|Sig Zane Designs", "Ola Brew", "Waialua Chocolate|Waialua", "Mānoa Chocolate|Manoa Chocolate", "Hawaiian Vintage Chocolate", "Shaka Tea", "Ono Pops", "Aloha Maid", "Maui Gold|Maui Gold pineapple", "Kauaʻi Coffee|Kauai Coffee", "Kō Hana|Ko Hana|Ko Hana Rum", "Ocean Vodka", "Honolulu Beerworks", "Lanikai Brewing"],
+      ["Kaʻū coffee|Kau coffee", "Volcano Island Honey", "Aliʻi Kula Lavender|Alii Kula Lavender", "Maui Wine", "Island Princess", "Hāmākua Mushrooms|Hamakua Mushrooms", "Kahuku Farms", "Waialua Soda Works|Waialua Soda", "Hilo Homemade Ice Cream", "Lappert's|Lapperts", "Tropical Dreams", "Big Island Bees", "Love's Bakery|Loves Bakery", "Meadow Gold|Meadow Gold Hawaii", "Aloha Tofu", "Yick Lung", "Tutuvi", "Kona Red", "Molokaʻi Sea Salt|Molokai salt"]
+    ]
+  },
+
+  // ───────────── SCREEN ─────────────
+  {
+    q: "Name a movie or TV show set or filmed in Hawaiʻi",
+    t: [
+      ["Hawaii Five-0|Hawaii Five-O|Five-0|Five O", "Lilo & Stitch|Lilo and Stitch|Stitch"],
+      ["Jurassic Park", "Lost", "50 First Dates|Fifty First Dates", "Blue Crush", "Magnum P.I.|Magnum PI|Magnum", "The White Lotus|White Lotus", "Forgetting Sarah Marshall"],
+      ["Blue Hawaii", "The Descendants|Descendants", "Pearl Harbor", "From Here to Eternity", "Soul Surfer", "Dog the Bounty Hunter", "Jumanji|Jumanji Welcome to the Jungle", "Raiders of the Lost Ark|Raiders", "Kong: Skull Island|Kong Skull Island", "Chief of War", "Just Go With It", "Jurassic World", "Tropic Thunder", "Godzilla", "Aloha"],
+      ["North Shore", "Tora! Tora! Tora!|Tora Tora Tora", "South Pacific", "Hawaii (1966)|Hawaii", "Six Days Seven Nights|Six Days, Seven Nights", "Pirates of the Caribbean: On Stranger Tides|On Stranger Tides", "Battleship", "Catching Fire|Hunger Games Catching Fire", "Waterworld", "Hawaiian Eye", "Snakes on a Plane", "Gilligan's Island", "Paradise, Hawaiian Style|Paradise Hawaiian Style", "Baywatch Hawaii", "Doogie Kameāloha|Doogie Kamealoha", "Princess Kaiulani"],
+      ["Rescue: HI-Surf|Rescue HI-Surf|Rescue Hi Surf", "The Byrds of Paradise|Byrds of Paradise", "Picture Bride", "Molokai: The Story of Father Damien|Molokai", "King Kong (1976)|King Kong", "Donovan's Reef", "Gidget Goes Hawaiian", "Aloha from Hawaii|Elvis Aloha from Hawaii", "Honeymoon in Vegas", "A Perfect Getaway", "Kumu Hina", "Hawaii's Last Queen", "Waikiki Wedding", "Ride the Wild Surf", "Da Braddahs", "Hawaiian: The Legend of Eddie Aikau|Legend of Eddie Aikau", "Kona Coast"]
     ]
   }
 ];

@@ -1,10 +1,10 @@
 {
 // Rarity tiers, most common to most revered. Depth is how far the answer sinks.
 const TIERS = [
-  { name: "Iʻa", en: "reef fish", pts: 10, depth: 20, color: "var(--t0)", emoji: "🐟" },
-  { name: "Heʻe", en: "octopus", pts: 30, depth: 120, color: "var(--t1)", emoji: "🐙" },
-  { name: "Honu", en: "sea turtle", pts: 60, depth: 290, color: "var(--t2)", emoji: "🐢" },
-  { name: "Koholā", en: "humpback whale", pts: 85, depth: 600, color: "var(--t3)", emoji: "🐋" },
+  { name: "Iʻa", en: "reef fish", pts: 10, depth: 100, color: "var(--t0)", emoji: "🐟" },
+  { name: "Heʻe", en: "octopus", pts: 30, depth: 300, color: "var(--t1)", emoji: "🐙" },
+  { name: "Honu", en: "sea turtle", pts: 60, depth: 600, color: "var(--t2)", emoji: "🐢" },
+  { name: "Koholā", en: "humpback whale", pts: 85, depth: 850, color: "var(--t3)", emoji: "🐋" },
   { name: "Manō", en: "shark", pts: 100, depth: 1000, color: "var(--t4)", emoji: "🦈" }
 ];
 // Simple flat silhouettes, drawn in a 80×40 box with currentColor.
@@ -83,7 +83,7 @@ function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i >
 const dailySet = n => shuffle(P.map((_, i) => i), rng(n * 9973 + 17)).slice(0, PER_GAME);
 
 // ---------- storage ----------
-const KEY = "makai-v1";
+const KEY = "makai-v1"; // kept from the earlier name so streaks carry over
 function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }
 function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {} }
 
@@ -149,7 +149,7 @@ function bloop(depthFrac) {
 
 // ---------- views ----------
 function show(id) {
-  for (const s of ["home", "play", "reveal", "end"]) $(s).hidden = s !== id;
+  for (const s of ["home", "play", "end"]) $(s).hidden = s !== id;
   S.mode = id;
 }
 const tiersHTML = () => TIERS.map((t, i) => `<div class="tier t${i}" style="background:${t.color}"><b>${t.pts}</b><small>${t.name}</small></div>`).join("");
@@ -216,100 +216,135 @@ function finishPrompt(m) {
   renderReveal(true);
 }
 
-// ---------- reveal with the sinking animation ----------
-$("bands").innerHTML = TIERS.map((t, i) =>
-  `<div class="band" id="band${i}" style="top:${i * 20}%"><span class="nm"><b style="color:${t.color}">${t.pts}</b>${t.name} · ${fmt(t.depth)} m</span><svg viewBox="0 0 80 40" fill="currentColor" style="color:${t.color}">${ANIMALS[i]}</svg></div>`).join("");
-
+// ---------- the dive: Krillion-style, the camera follows the answer down ----------
+const PXM = 3, BOTTOM = 1120; // px per metre, deepest metre drawn
+const SURF = Math.ceil(Math.max(innerHeight, screen.height || 0, 700) / 2) + 160; // enough sky to fill the screen at the start
+const FACTS = [
+  [8, "Honu graze on limu in the shallows"],
+  [40, "The usual limit for recreational scuba"],
+  [70, "Black coral, the state gem, grows around here"],
+  [130, "Deep reefs off Maui still catch enough light for coral"],
+  [200, "The twilight zone begins"],
+  [250, "Deep 7 bottomfish like ʻōpakapaka and onaga live here"],
+  [410, "Pressure: 42 times the surface"],
+  [540, "Kona's NELHA pumps cold seawater up from about this deep"],
+  [740, "Lanternfish hide down here by day"],
+  [930, "Pressure: 94 times the surface"],
+  [1060, "The midnight zone. No sunlight reaches here"]
+];
+const LIMU = '<svg viewBox="0 0 40 90" width="60" height="135" fill="#0b2a3a"><path d="M20 90 q-6 -20 2 -40 q-12 -8 -6 -22 q4 10 10 12 q-6 -16 4 -30 q2 14 -2 22 q10 4 8 18 q-6 -6 -12 -4 q-4 20 2 44z"/></svg>';
+const FISH = c => `<svg viewBox="0 0 80 40" width="34" height="17" fill="${c}">${ANIMALS[0]}</svg>`;
+function buildWorld() {
+  const H = SURF + BOTTOM * PXM, y = m => SURF + m * PXM;
+  let h = `<div class="w-sky" style="height:${SURF}px"></div>
+    <div class="w-sea" style="top:${SURF}px;height:${H - SURF}px"></div>
+    <div class="snow" style="top:${y(160)}px;height:${H - y(160)}px"></div>
+    <div class="niho-line" style="top:${SURF - 2}px"></div>
+    <svg class="w-waa" style="top:${SURF - 52}px" viewBox="-30 -34 60 40"><path d="M-22 0 h40 q4 0 6 -5 l2 5 q-4 6 -12 6 h-32 q-6 0 -10 -7z" fill="#8a5a3b"/><path d="M-20 -3 h36" stroke="#2a2340" stroke-width="2"/><path d="M-6 -3 l-10 -26 q6 2 10 -2 q-4 14 0 28z" fill="#fff3dc"/><path d="M8 -3 l-8 -24 q6 2 9 -2 q-4 13 -1 26z" fill="#c8323a"/></svg>
+    <div class="ruler" style="top:${SURF}px;height:${H - SURF}px"></div>`;
+  for (let m = 0; m <= BOTTOM; m += 25) h += `<div class="tick${m % 100 ? "" : " big"}" style="top:${y(m)}px">${m % 100 ? "" : `<span>${m} m</span>`}</div>`;
+  FACTS.forEach(([m, t], i) => h += `<div class="fact${i % 2 ? " r" : ""}" style="top:${y(m)}px;${i % 2 ? "right:70px" : "left:24px"}">${esc(t)}</div>`);
+  TIERS.forEach((t, i) => h += `<div class="tline" style="top:${y(t.depth)}px;color:${t.color}"><span>${t.name} · ${t.pts}</span><svg viewBox="0 0 80 40" fill="currentColor">${ANIMALS[i]}</svg></div>`);
+  // reef and limu near the surface, fish schools in the sunlit water
+  [[4, 30], [12, 46], [80, 34], [88, 52]].forEach(([x, m]) => h += `<div class="deco" style="left:${x}%;top:${y(m) - 135}px">${LIMU}</div>`);
+  for (let k = 0; k < 14; k++) {
+    const m = 6 + (k * 37) % 180, x = (k * 53) % 90 + 3;
+    h += `<div class="deco" style="left:${x}%;top:${y(m)}px">${FISH(k % 3 ? "#0b2a3a" : "#2a9d8f")}</div>`;
+  }
+  h += `<div class="deco" style="left:70%;top:${y(470)}px;opacity:.25"><svg viewBox="0 0 80 40" width="160" height="80" fill="#0b2a3a">${ANIMALS[3]}</svg></div>`;
+  const w = $("world"); w.innerHTML = h; w.style.height = H + "px";
+}
+buildWorld();
+const camTo = m => { $("world").style.transform = `translateY(${(innerHeight / 2 - (SURF + m * PXM)).toFixed(1)}px)`; $("dDepth").textContent = fmt(Math.max(0, Math.round(m))) + " m"; };
 function bubbles(n) {
-  const oc = $("ocean"), tk = $("token");
   for (let k = 0; k < n; k++) {
     const b = document.createElement("i"); b.className = "bub";
-    b.style.left = (tk.offsetLeft + (Math.random() * 80 - 40)) + "px";
-    b.style.top = (tk.offsetTop + 10) + "px";
+    b.style.left = (innerWidth / 2 + Math.random() * 90 - 45) + "px";
+    b.style.top = (innerHeight / 2 + 10) + "px";
     b.style.setProperty("--dx", (Math.random() * 30 - 15) + "px");
     b.style.animationDelay = Math.random() * .3 + "s";
-    oc.appendChild(b); setTimeout(() => b.remove(), 1800);
+    $("dive").appendChild(b); setTimeout(() => b.remove(), 1800);
   }
-}
-function countDepth(to, ms) {
-  const el = $("depth"), t0 = performance.now();
-  const step = now => {
-    const f = Math.min(1, (now - t0) / ms), e = 1 - (1 - f) ** 3;
-    el.textContent = fmt(Math.round(to * e)) + " m";
-    if (f < 1 && S.mode === "reveal") requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
 }
 
 async function renderReveal(animate) {
   const run = ++revealRun;
+  S.mode = "reveal";
   const r = S.results[S.results.length - 1], p = P[r.p];
   const before = ptsOf(S.results.slice(0, -1)), after = ptsOf(S.results);
-  show("reveal");
-  $("rNum").textContent = `${S.results.length} of ${PER_GAME}`;
-  $("rPts").textContent = `${before} points`;
-  $("rQ").textContent = p.q;
-  $("result").classList.remove("on");
-  $("nextBtn").textContent = S.i >= PER_GAME ? "See your voyage" : "Next prompt";
-  TIERS.forEach((_, i) => $("band" + i).classList.remove("hit"));
-  setVoyage(before);
-
-  const tk = $("token");
-  $("tokenTxt").textContent = r.answer || (r.timeUp ? "Time's up" : "Skipped");
-  tk.className = "token"; tk.style.top = "-50px"; $("depth").textContent = "0 m";
-  fillResult(r, p);
-
+  const d = $("dive"), tk = $("dToken"), card = $("dCard");
+  d.hidden = false; card.hidden = true;
+  tk.className = "dtoken"; tk.textContent = r.answer ? `“${r.answer}”` : (r.timeUp ? "Time's up" : "Skipped");
+  $("dScore").textContent = before;
+  fillCard(r, p);
   const go = animate && !reduced;
+  camTo(-30);
   if (r.tier >= 0) {
-    const target = (r.tier * 20 + 10) + "%";
+    const target = TIERS[r.tier].depth;
     if (go) {
-      void tk.offsetWidth;
-      tk.classList.add("sink");
-      tk.style.top = `calc(${target} - 18px)`;
+      await wait(500); if (run !== revealRun) return;
       bloop(r.tier / 4);
-      countDepth(TIERS[r.tier].depth, 1500);
-      bubbles(5); setTimeout(() => run === revealRun && bubbles(4), 600);
-      await wait(1500);
+      const dur = 1300 + target * 2.3, t0 = performance.now();
+      let lastB = 0;
+      await new Promise(res => {
+        const step = now => {
+          if (run !== revealRun) return res();
+          const f = Math.min(1, (now - t0) / dur), e = f < .5 ? 4 * f ** 3 : 1 - (-2 * f + 2) ** 3 / 2;
+          camTo(-30 + (target + 30) * e);
+          if (now - lastB > 260 && f < .92) { bubbles(2); lastB = now; }
+          f < 1 ? requestAnimationFrame(step) : res();
+        };
+        requestAnimationFrame(step);
+      });
       if (run !== revealRun) return;
-    } else {
-      tk.style.top = `calc(${target} - 18px)`;
-      $("depth").textContent = fmt(TIERS[r.tier].depth) + " m";
-    }
-    $("band" + r.tier).classList.add("hit");
+      await wait(250);
+    } else camTo(target);
+    tk.classList.add("gone");
     tone(r.tier >= 3 ? [523, 659, 784, 1047] : [523, 659], .12);
     if (r.tier >= 3 && go) confetti();
   } else {
-    tk.classList.add("float");
-    if (go) tone([220, 175], .16, "sine");
-    if (go) { await wait(900); if (run !== revealRun) return; }
+    camTo(-30);
+    if (go) { tk.classList.add("float"); tone([220, 175], .16, "sine"); await wait(1300); if (run !== revealRun) return; }
+    else tk.classList.add("gone");
   }
-  $("result").classList.add("on");
-  $("rPts").textContent = `${after} points`;
-  setVoyage(after);
+  $("dScore").textContent = after;
+  card.hidden = false;
+  $("nextBtn").textContent = S.i >= PER_GAME ? "See your voyage" : "Sail on";
   setTimeout(() => $("nextBtn").focus({ preventScroll: true }), 50);
 }
 
-function fillResult(r, p) {
-  const b = $("rBadge");
-  if (r.tier >= 0) {
-    const t = TIERS[r.tier];
-    b.textContent = t.name; b.style.background = t.color; b.className = "badge t" + r.tier;
-    $("rGot").textContent = `+${t.pts} · ${r.answer}`;
+const QUIPS = ["A common catch. Most people thought of it.", "A little deeper than most.", "Genuinely uncommon. Nice pull.", "Deep water. Few people come down here.", "Manō territory. Hardly anyone finds this one."];
+function fillCard(r, p) {
+  const t = TIERS[r.tier], a = $("dAnimal");
+  if (t) {
+    a.innerHTML = ANIMALS[r.tier]; a.style.color = t.color; a.style.display = "";
+    $("dTier").textContent = t.name; $("dTier").style.color = t.color;
+    $("dAns").textContent = `“${r.answer}”`;
+    $("dPts").innerHTML = `<em>+${t.pts} pts</em> · sank ${fmt(t.depth)} m`;
+    $("dQuip").textContent = QUIPS[r.tier];
   } else {
-    b.textContent = r.timeUp ? "Time" : "Skipped"; b.style.background = "#3f5f6c"; b.className = "badge";
-    $("rGot").textContent = "+0";
+    a.style.display = "none";
+    $("dTier").textContent = r.timeUp ? "Time's up" : "Skipped"; $("dTier").style.color = "var(--mute)";
+    $("dAns").textContent = "Nothing sank this time.";
+    $("dPts").innerHTML = "<em>+0 pts</em>";
+    $("dQuip").textContent = "";
   }
-  const from = r.tier >= 4 ? [] : r.tier >= 0 ? [4, 3, 2, 1].filter(t => t > r.tier) : [0, 1, 2, 3, 4];
+  const from = r.tier >= 4 ? [] : r.tier >= 0 ? [4, 3, 2, 1].filter(x => x > r.tier) : [0, 1, 2, 3, 4];
   const picks = [];
-  for (const t of from) {
-    shuffle(p.t[t], Math.random).slice(0, r.tier >= 0 && t === 4 ? 2 : 1).forEach(o => picks.push([o.split("|")[0], t]));
+  for (const x of from) {
+    shuffle(p.t[x], Math.random).slice(0, r.tier >= 0 && x === 4 ? 2 : 1).forEach(o => picks.push([o.split("|")[0], x]));
     if (picks.length >= 4) break;
   }
-  $("rLead").textContent = r.tier >= 4 ? "Manō, the deepest tier. Nothing sinks further than that." : r.tier >= 0 ? "Rarer answers that would have sunk deeper" : "Answers that would have worked";
-  $("rChips").innerHTML = picks.slice(0, 4).map(([n, t]) => `<span class="chip"><i style="background:${TIERS[t].color}"></i>${esc(n)}<small>${TIERS[t].name}</small></span>`).join("");
+  $("dLead").textContent = r.tier >= 4 ? "Nothing sinks deeper than that." : r.tier >= 0 ? "Rarer answers that would have sunk deeper" : "Answers that would have worked";
+  $("dChips").innerHTML = picks.slice(0, 4).map(([n, x]) => `<span class="chip"><i style="background:${TIERS[x].color}"></i>${esc(n)}<small>${TIERS[x].name}</small></span>`).join("");
 }
 
-function next() { S.i >= PER_GAME ? endGame() : renderPrompt(); }
+function next() {
+  revealRun++;
+  $("dive").hidden = true;
+  setVoyage(ptsOf(S.results));
+  S.i >= PER_GAME ? endGame() : renderPrompt();
+}
 
 function endGame() {
   if (!S.practice) {
@@ -352,7 +387,7 @@ function renderEnd() {
 
 function shareText() {
   const pts = ptsOf(S.results);
-  return `Makai ${S.practice ? "practice" : "Day " + S.day} · sailed to ${islandOf(pts).name}\n${S.results.map(r => r.tier >= 0 ? TIERS[r.tier].emoji : "🫧").join("")}\n${pts} points`;
+  return `Kamaʻāina ${S.practice ? "practice" : "Day " + S.day} · sailed to ${islandOf(pts).name}\n${S.results.map(r => r.tier >= 0 ? TIERS[r.tier].emoji : "🫧").join("")}\n${pts} points`;
 }
 async function share() {
   const txt = shareText();
@@ -383,6 +418,7 @@ $("againBtn").onclick = () => startGame(true);
 $("ansForm").onsubmit = submit;
 $("skipBtn").onclick = () => { left = 1; finishPrompt(null); };
 $("nextBtn").onclick = next;
+addEventListener("resize", () => { if (!$("dive").hidden && !$("dCard").hidden) { const r = S.results[S.results.length - 1]; camTo(r && r.tier >= 0 ? TIERS[r.tier].depth : -30); } });
 $("shareBtn").onclick = share;
 $("howBtn").onclick = () => { $("how").hidden = false; $("howClose").focus(); };
 $("howClose").onclick = () => { $("how").hidden = true; const st = load(); st.seenHow = 1; save(st); };
