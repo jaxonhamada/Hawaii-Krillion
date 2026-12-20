@@ -35,6 +35,9 @@ svg.scene{display:block;width:100%;max-width:1200px;margin:0 auto;height:auto}
 .lbl{font:700 9px "Josefin Sans",sans-serif;fill:var(--cream);text-anchor:middle;opacity:.8}
 .lbl.on{opacity:1;fill:var(--gold)}
 #waa{transition:transform 1.4s cubic-bezier(.45,0,.3,1)}
+#waa.sailing{transition:none}
+.lbl.pop{animation:lblpop .9s ease-out}
+@keyframes lblpop{0%{opacity:1;fill:#fff3dc;font-size:17px}100%{opacity:1;font-size:9px}}
 .bob{animation:bob 3.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(1.5px) rotate(-1.5deg)}}
 .cloud{animation:drift 70s linear infinite}
@@ -238,7 +241,7 @@ footer{text-align:center;color:#7fa3ab;font-size:13px;padding:0 16px 30px}
     <div class="tiers" id="tiersHome"></div>
     <div class="row">
       <button class="btn" id="startBtn" type="button">Start today's voyage</button>
-      <button class="ghost" id="practiceBtn" type="button">Free practice round</button>
+      <button class="ghost" id="practiceBtn" type="button">Play with new questions</button>
     </div>
     <button class="link" id="howBtn" type="button">How to play</button>
     <svg class="kii" viewBox="0 0 600 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Petroglyph-style figures: people, a honu, a canoe sail, a shark and a star">
@@ -282,8 +285,8 @@ footer{text-align:center;color:#7fa3ab;font-size:13px;padding:0 16px 30px}
     </div>
     <div class="sum" id="eSum"></div>
     <div class="row">
-      <button class="btn" id="shareBtn" type="button">Copy result</button>
-      <button class="ghost" id="againBtn" type="button">Free practice round</button>
+      <button class="btn" id="againBtn" type="button">Play again ▸</button>
+      <button class="ghost" id="shareBtn" type="button">Copy result</button>
     </div>
     <p class="hint" id="nextIn"></p>
   </section>

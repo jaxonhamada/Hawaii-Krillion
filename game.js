@@ -108,7 +108,8 @@ function voyagePoint(pts) {
 function setVoyage(pts) {
   const v = voyagePoint(pts), isle = ISLANDS[v.i];
   $("isle").textContent = isle.name;
-  $("pts").textContent = `${pts} point${pts === 1 ? "" : "s"}`;
+  const n = Math.round(pts);
+  $("pts").textContent = `${n} point${n === 1 ? "" : "s"}`;
   $("waa").setAttribute("transform", `translate(${v.x.toFixed(1)} ${v.y.toFixed(1)})`);
   $("waa").style.transform = `translate(${v.x.toFixed(1)}px, ${v.y.toFixed(1)}px)`;
   const done = ISLANDS.slice(0, v.i + 1).map(s => `${s.x},${s.y}`);
@@ -243,11 +244,23 @@ function renderHome() {
   show("home");
 }
 
+// Practice and "Play again" rounds never repeat a prompt until every other prompt
+// has been played, so back-to-back demo rounds always bring new questions.
+function freshSet(daily) {
+  const st = load();
+  let seen = (st.seen || []).filter(i => i < P.length);
+  let pool = P.map((_, i) => i).filter(i => !daily.includes(i) && !seen.includes(i));
+  if (pool.length < PER_GAME) { seen = []; pool = P.map((_, i) => i).filter(i => !daily.includes(i)); }
+  const pick = shuffle(pool, Math.random).slice(0, PER_GAME);
+  st.seen = seen.concat(pick); save(st);
+  return pick;
+}
+
 function startGame(practice) {
   const d = dayNum(), st = load();
   if (!practice && st.games?.[d]) { S = { ...S, practice: false, day: d, order: st.games[d].order, results: st.games[d].results, i: PER_GAME }; return renderEnd(); }
   const daily = dailySet(d);
-  const order = practice ? shuffle(P.map((_, i) => i).filter(i => !daily.includes(i)), Math.random).slice(0, PER_GAME) : daily;
+  const order = practice ? freshSet(daily) : daily;
   S = { mode: "play", practice, day: d, order, i: 0, results: [], tried: [] };
   SFX.pu();
   renderPrompt();
@@ -442,14 +455,11 @@ function endGame() {
 function renderEnd() {
   const pts = ptsOf(S.results), isle = islandOf(pts), st = load(), i = islandIdx(pts), nxt = ISLANDS[i + 1];
   show("end");
-  setVoyage(pts);
+  window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   $("eDay").textContent = `Day ${S.day}`;
   $("eMode").textContent = S.practice ? "Practice" : "Today's voyage";
-  $("eTitle").textContent = nxt ? `You sailed to ${isle.name}` : "You sailed the whole chain";
-  $("eLine").textContent = nxt
-    ? `${pts} points. ${nxt.at - pts} more would have reached ${nxt.name}.`
-    : `${pts} points, all the way to Mokumanamana. A perfect voyage.`;
-  $("sPts").textContent = pts;
+  $("eTitle").textContent = "Setting sail from Hawaiʻi Island…";
+  $("eLine").textContent = "Your points carry the waʻa west.";
   $("sStreak").textContent = st.streak || 0;
   $("sBest").textContent = st.best ?? "—";
   $("eSum").innerHTML = S.results.map(r => {
@@ -459,9 +469,47 @@ function renderEnd() {
   if (!S.practice) {
     const ms = new Date(today().getTime() + 864e5) - new Date();
     $("nextIn").textContent = `Next voyage in ${Math.floor(ms / 36e5)}h ${Math.floor(ms % 36e5 / 6e4)}m.`;
-  } else $("nextIn").textContent = "Practice rounds don't count toward your streak.";
-  if (!nxt) confetti();
-  SFX.finale(!nxt);
+  } else $("nextIn").textContent = "Play again for 7 new questions. Extra rounds don't count toward your streak.";
+  sailTo(pts, () => {
+    $("eTitle").textContent = nxt ? `You sailed to ${isle.name}` : "You sailed the whole chain";
+    $("eLine").textContent = nxt
+      ? `${pts} points. ${nxt.at - pts} more would have reached ${nxt.name}.`
+      : `${pts} points, all the way to Mokumanamana. A perfect voyage.`;
+    if (!nxt) confetti();
+    SFX.finale(!nxt);
+  });
+}
+
+// End-of-game voyage: the waʻa sails from Hawaiʻi Island while the score counts up
+// with it, strumming as each island is reached. A new run cancels an old one.
+let sailRun = 0;
+function sailTo(pts, done) {
+  const run = ++sailRun, waa = $("waa"), sp = $("sPts");
+  if (reduced || pts <= 0) { setVoyage(pts); sp.textContent = pts; return done(); }
+  waa.classList.add("sailing");
+  setVoyage(0); sp.textContent = 0;
+  const dur = Math.min(7000, 1800 + pts * 7.5);
+  let t0 = null, lastI = 0, shown = 0;
+  SFX.waves();
+  const step = now => {
+    if (run !== sailRun || S.mode !== "end") { waa.classList.remove("sailing"); return; }
+    t0 ??= now;
+    const k = Math.min(1, (now - t0) / dur), e = (1 - Math.cos(Math.PI * k)) / 2, p = pts * e;
+    setVoyage(p);
+    const n = Math.round(p);
+    if (n !== shown) { shown = n; sp.textContent = n; }
+    const i = islandIdx(p);
+    if (i > lastI) {
+      lastI = i;
+      const up = Math.pow(2, Math.min(i, 9) / 12 * 2);
+      SFX.strum([392, 262, 330, 440].map(f => f * up));
+      const lb = $("lb" + i); lb.classList.remove("pop"); void lb.getBBox(); lb.classList.add("pop");
+      $("eTitle").textContent = `Passing ${ISLANDS[i].name}…`;
+    }
+    if (k < 1) return requestAnimationFrame(step);
+    waa.classList.remove("sailing"); setVoyage(pts); sp.textContent = pts; done();
+  };
+  requestAnimationFrame(step);
 }
 
 function shareText() {
