@@ -94,12 +94,12 @@ form.ans input::placeholder{color:#8fb0b6}
 .tick{position:absolute;right:14px;width:10px;border-top:1px solid rgba(255,243,220,.4)}
 .tick.big{width:18px}
 .tick span{position:absolute;right:24px;top:-8px;font:600 11px "Josefin Sans",sans-serif;color:rgba(255,243,220,.55);white-space:nowrap}
-.fact{position:absolute;font:600 13px "Josefin Sans",sans-serif;color:rgba(255,243,220,.62);display:flex;align-items:center;gap:8px;max-width:calc(100% - 110px)}
-.fact::before{content:"";flex:none;width:30px;border-top:1px solid rgba(255,243,220,.4)}
+.fact{position:absolute;font:800 clamp(20px,2.6vw,28px)/1.1 "Big Shoulders Display",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--cream);display:flex;align-items:center;gap:12px;max-width:calc(100% - 110px);transform:translateY(-50%);text-shadow:0 2px 0 rgba(4,18,27,.6)}
+.fact::before{content:"";flex:none;width:44px;border-top:3px solid var(--gold)}
 .fact.r{flex-direction:row-reverse}
-.tline{position:absolute;left:0;right:96px;border-top:2px dashed rgba(255,243,220,.28);display:flex;justify-content:flex-end;align-items:center;gap:8px;font:800 16px "Big Shoulders Display",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.tline{position:absolute;left:0;right:96px;border-top:3px dashed currentColor;display:flex;justify-content:flex-end;align-items:center;gap:10px;font:900 24px "Big Shoulders Display",sans-serif;text-shadow:0 2px 0 rgba(4,18,27,.7);letter-spacing:.06em;text-transform:uppercase}
 .tline span,.tline svg{transform:translateY(-16px)}
-.tline svg{width:52px;height:26px}
+.tline svg{width:64px;height:32px}
 .deco{position:absolute;opacity:.4}
 .hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;z-index:3;pointer-events:none}
 .hud div{background:rgba(11,42,58,.85);border:2px solid var(--line);padding:6px 14px;min-width:120px}
@@ -158,7 +158,7 @@ footer{text-align:center;color:#7fa3ab;font-size:13px;padding:0 16px 30px}
 @media(max-width:640px){
   header{position:relative;background:var(--sky);padding-bottom:4px}
   .lbl,.compass{display:none}
-  .fact{font-size:12px}
+  .fact{font-size:18px}
   form.ans{flex-direction:column}
   .tier b{font-size:22px}.tier small{font-size:10px;letter-spacing:0}
   header .sub{font-size:11px}

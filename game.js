@@ -89,7 +89,7 @@ function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {
 
 // ---------- state ----------
 let S = { mode: "home", practice: false, day: dayNum(), order: [], i: 0, results: [], tried: [] };
-let timer = null, left = SECONDS, sound = true, audio = null, revealRun = 0;
+let timer = null, left = SECONDS, sound = true, revealRun = 0;
 
 const ptsOf = res => res.reduce((a, r) => a + (r.tier >= 0 ? TIERS[r.tier].pts : 0), 0);
 const islandIdx = pts => ISLANDS.reduce((k, s, i) => pts >= s.at ? i : k, 0);
@@ -122,30 +122,69 @@ const narrow = matchMedia("(max-width: 640px)");
 const fitScene = () => document.querySelector("svg.scene").setAttribute("viewBox", narrow.matches ? "0 120 800 180" : "0 0 800 300");
 fitScene(); narrow.addEventListener?.("change", fitScene);
 
-// ---------- sound ----------
-function tone(freqs, dur = .12, type = "triangle") {
-  if (!sound) return;
-  try {
-    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-    let t = audio.currentTime;
-    freqs.forEach(f => {
-      const o = audio.createOscillator(), g = audio.createGain();
-      o.type = type; o.frequency.value = f;
-      g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
-      o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dur); t += dur * .8;
-    });
-  } catch {}
-}
-function bloop(depthFrac) {
-  if (!sound) return;
-  try {
-    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
-    o.type = "sine"; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(140 - depthFrac * 60, t + 1.4);
-    g.gain.setValueAtTime(.09, t); g.gain.exponentialRampToValueAtTime(.001, t + 1.5);
-    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 1.5);
-  } catch {}
-}
+// ---------- sound effects (all synthesized with Web Audio, no files) ----------
+const SFX = (() => {
+  let ac = null, master = null, noise = null;
+  const ctx = () => {
+    if (!sound) return null;
+    try {
+      if (!ac) {
+        ac = new (window.AudioContext || window.webkitAudioContext)();
+        master = ac.createGain(); master.gain.value = .7; master.connect(ac.destination);
+        noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+        const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      if (ac.state === "suspended") ac.resume();
+      return ac;
+    } catch { return null; }
+  };
+  const env = (g, t, peak, a, dec) => { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + dec); };
+  function osc(type, f, t, peak, a, dec, f2) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + a + dec);
+    env(g, t, peak, a, dec); o.connect(g).connect(master); o.start(t); o.stop(t + a + dec + .05);
+  }
+  function hiss(t, dur, type, f, f2, peak, a = .02) {
+    const s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = noise; s.loop = true; fl.type = type; fl.frequency.setValueAtTime(f, t);
+    if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    env(g, t, peak, a, Math.max(.05, dur - a)); s.connect(fl).connect(g).connect(master); s.start(t); s.stop(t + dur + .05);
+  }
+  // A short plucked string, used for the ʻukulele strums.
+  const pluck = (f, t, peak = .12) => { osc("triangle", f, t, peak, .004, .7); osc("sine", f * 2, t, peak * .3, .004, .35); };
+  const PENTA = [523, 587, 659, 784, 880, 1047];
+  return {
+    click() { if (!ctx()) return; osc("square", 900, ac.currentTime, .04, .002, .03); },
+    tick() { if (!ctx()) return; osc("square", 1100, ac.currentTime, .05, .002, .04); },
+    wrong() { if (!ctx()) return; const t = ac.currentTime; osc("sine", 240, t, .22, .01, .2, 150); osc("triangle", 120, t, .08, .01, .18); },
+    // The pū (conch shell): a breathy horn that bends up into pitch, with a little vibrato.
+    pu(t0) {
+      if (!ctx()) return; const t = t0 ?? ac.currentTime;
+      const o = ac.createOscillator(), lfo = ac.createOscillator(), lg = ac.createGain(), fl = ac.createBiquadFilter(), g = ac.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(176, t); o.frequency.exponentialRampToValueAtTime(196, t + .25);
+      lfo.frequency.value = 5.5; lg.gain.value = 2.5; lfo.connect(lg).connect(o.frequency);
+      fl.type = "lowpass"; fl.frequency.value = 850; fl.Q.value = 2;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.2, t + .2); g.gain.setValueAtTime(.2, t + 1); g.gain.exponentialRampToValueAtTime(.0001, t + 1.5);
+      o.connect(fl).connect(g).connect(master); o.start(t); lfo.start(t); o.stop(t + 1.55); lfo.stop(t + 1.55);
+      hiss(t, 1.4, "bandpass", 1400, 900, .03, .2);
+    },
+    splash() { if (!ctx()) return; const t = ac.currentTime; hiss(t, .45, "bandpass", 2200, 400, .5, .005); osc("sine", 700, t, .15, .005, .25, 140); },
+    bubble() { if (!ctx()) return; const f = 380 + Math.random() * 500; osc("sine", f, ac.currentTime, .05, .004, .07, f * 1.9); },
+    descend(ms) { if (!ctx()) return; const t = ac.currentTime, d = ms / 1000; hiss(t, d, "lowpass", 900, 140, .16, .3); osc("sine", 90, t, .05, .3, d - .3, 55); },
+    land(tier) {
+      if (!ctx()) return; const t = ac.currentTime;
+      osc("sine", 140, t, .4, .005, .35, 45); hiss(t, .25, "lowpass", 400, 120, .2, .005);
+      for (let i = 0; i <= tier; i++) osc("triangle", PENTA[i + 1], t + .12 + i * .09, .11, .005, .5);
+      if (tier >= 4) this.pu(t + .6);
+    },
+    float() { if (!ctx()) return; const t = ac.currentTime; [0, .18, .4].forEach((d, i) => osc("sine", 500 - i * 80, t + d, .05, .005, .1, 800 - i * 100)); osc("sine", 330, t + .2, .06, .02, .6, 220); },
+    waves() { if (!ctx()) return; const t = ac.currentTime; hiss(t, 1.6, "lowpass", 300, 900, .14, .6); },
+    strum(chord = [392, 262, 330, 440], delay = 0) { if (!ctx()) return; const t = ac.currentTime + delay; chord.forEach((f, i) => pluck(f, t + i * .035)); },
+    island() { this.strum([392, 262, 330, 440], .7); this.strum([392, 294, 349, 494], 1.15); },
+    finale(perfect) { this.strum(); this.strum([392, 247, 294, 392], .45); this.strum([392, 262, 330, 523], .9); if (perfect) this.pu((ac?.currentTime || 0) + 1.5); }
+  };
+})();
 
 // ---------- views ----------
 function show(id) {
@@ -169,7 +208,7 @@ function startGame(practice) {
   const daily = dailySet(d);
   const order = practice ? shuffle(P.map((_, i) => i).filter(i => !daily.includes(i)), Math.random).slice(0, PER_GAME) : daily;
   S = { mode: "play", practice, day: d, order, i: 0, results: [], tried: [] };
-  tone([392, 523]);
+  SFX.pu();
   renderPrompt();
 }
 
@@ -185,7 +224,7 @@ function renderPrompt() {
   setVoyage(ptsOf(S.results));
   left = SECONDS; tick();
   clearInterval(timer);
-  timer = setInterval(() => { left -= .25; tick(); if (left <= 0) finishPrompt(null); }, 250);
+  timer = setInterval(() => { left -= .25; tick(); if (left > 0 && left <= 5 && left % 1 === 0) SFX.tick(); if (left <= 0) finishPrompt(null); }, 250);
   setTimeout(() => $("ansIn").focus({ preventScroll: true }), 50);
 }
 function tick() {
@@ -205,7 +244,7 @@ function submit(e) {
   $("hint").textContent = "That one floats away. Try another.";
   $("ansIn").value = "";
   const f = $("ansForm"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
-  tone([180], .14, "square");
+  SFX.wrong();
 }
 
 function finishPrompt(m) {
@@ -220,16 +259,10 @@ function finishPrompt(m) {
 const PXM = 3, BOTTOM = 1120; // px per metre, deepest metre drawn
 const SURF = Math.ceil(Math.max(innerHeight, screen.height || 0, 700) / 2) + 160; // enough sky to fill the screen at the start
 const FACTS = [
-  [8, "Honu graze on limu in the shallows"],
-  [40, "The usual limit for recreational scuba"],
-  [70, "Black coral, the state gem, grows around here"],
-  [130, "Deep reefs off Maui still catch enough light for coral"],
+  [70, "Black coral, the state gem, grows here"],
   [200, "The twilight zone begins"],
-  [250, "Deep 7 bottomfish like ʻōpakapaka and onaga live here"],
-  [410, "Pressure: 42 times the surface"],
-  [540, "Kona's NELHA pumps cold seawater up from about this deep"],
-  [740, "Lanternfish hide down here by day"],
-  [930, "Pressure: 94 times the surface"],
+  [250, "Deep 7 bottomfish: ʻōpakapaka and onaga"],
+  [540, "NELHA in Kona pumps deep seawater from here"],
   [1060, "The midnight zone. No sunlight reaches here"]
 ];
 const LIMU = '<svg viewBox="0 0 40 90" width="60" height="135" fill="#0b2a3a"><path d="M20 90 q-6 -20 2 -40 q-12 -8 -6 -22 q4 10 10 12 q-6 -16 4 -30 q2 14 -2 22 q10 4 8 18 q-6 -6 -12 -4 q-4 20 2 44z"/></svg>';
@@ -243,15 +276,11 @@ function buildWorld() {
     <svg class="w-waa" style="top:${SURF - 52}px" viewBox="-30 -34 60 40"><path d="M-22 0 h40 q4 0 6 -5 l2 5 q-4 6 -12 6 h-32 q-6 0 -10 -7z" fill="#8a5a3b"/><path d="M-20 -3 h36" stroke="#2a2340" stroke-width="2"/><path d="M-6 -3 l-10 -26 q6 2 10 -2 q-4 14 0 28z" fill="#fff3dc"/><path d="M8 -3 l-8 -24 q6 2 9 -2 q-4 13 -1 26z" fill="#c8323a"/></svg>
     <div class="ruler" style="top:${SURF}px;height:${H - SURF}px"></div>`;
   for (let m = 0; m <= BOTTOM; m += 25) h += `<div class="tick${m % 100 ? "" : " big"}" style="top:${y(m)}px">${m % 100 ? "" : `<span>${m} m</span>`}</div>`;
-  FACTS.forEach(([m, t], i) => h += `<div class="fact${i % 2 ? " r" : ""}" style="top:${y(m)}px;${i % 2 ? "right:70px" : "left:24px"}">${esc(t)}</div>`);
+  FACTS.forEach(([m, t], i) => h += `<div class="fact${i % 2 ? " r" : ""}" style="top:${y(m)}px;${i % 2 ? "right:96px" : "left:24px"}">${esc(t)}</div>`);
   TIERS.forEach((t, i) => h += `<div class="tline" style="top:${y(t.depth)}px;color:${t.color}"><span>${t.name} · ${t.pts}</span><svg viewBox="0 0 80 40" fill="currentColor">${ANIMALS[i]}</svg></div>`);
-  // reef and limu near the surface, fish schools in the sunlit water
-  [[4, 30], [12, 46], [80, 34], [88, 52]].forEach(([x, m]) => h += `<div class="deco" style="left:${x}%;top:${y(m) - 135}px">${LIMU}</div>`);
-  for (let k = 0; k < 14; k++) {
-    const m = 6 + (k * 37) % 180, x = (k * 53) % 90 + 3;
-    h += `<div class="deco" style="left:${x}%;top:${y(m)}px">${FISH(k % 3 ? "#0b2a3a" : "#2a9d8f")}</div>`;
-  }
-  h += `<div class="deco" style="left:70%;top:${y(470)}px;opacity:.25"><svg viewBox="0 0 80 40" width="160" height="80" fill="#0b2a3a">${ANIMALS[3]}</svg></div>`;
+  // a little reef life near the surface
+  [[6, 34], [86, 48]].forEach(([x, m]) => h += `<div class="deco" style="left:${x}%;top:${y(m) - 135}px">${LIMU}</div>`);
+  [[18, 14], [72, 26], [30, 110], [64, 150]].forEach(([x, m], k) => h += `<div class="deco" style="left:${x}%;top:${y(m)}px">${FISH(k % 2 ? "#0b2a3a" : "#2a9d8f")}</div>`);
   const w = $("world"); w.innerHTML = h; w.style.height = H + "px";
 }
 buildWorld();
@@ -283,15 +312,16 @@ async function renderReveal(animate) {
     const target = TIERS[r.tier].depth;
     if (go) {
       await wait(500); if (run !== revealRun) return;
-      bloop(r.tier / 4);
+      SFX.splash();
       const dur = 1300 + target * 2.3, t0 = performance.now();
+      SFX.descend(dur);
       let lastB = 0;
       await new Promise(res => {
         const step = now => {
           if (run !== revealRun) return res();
           const f = Math.min(1, (now - t0) / dur), e = f < .5 ? 4 * f ** 3 : 1 - (-2 * f + 2) ** 3 / 2;
           camTo(-30 + (target + 30) * e);
-          if (now - lastB > 260 && f < .92) { bubbles(2); lastB = now; }
+          if (now - lastB > 260 && f < .92) { bubbles(2); SFX.bubble(); lastB = now; }
           f < 1 ? requestAnimationFrame(step) : res();
         };
         requestAnimationFrame(step);
@@ -300,11 +330,11 @@ async function renderReveal(animate) {
       await wait(250);
     } else camTo(target);
     tk.classList.add("gone");
-    tone(r.tier >= 3 ? [523, 659, 784, 1047] : [523, 659], .12);
+    SFX.land(r.tier);
     if (r.tier >= 3 && go) confetti();
   } else {
     camTo(-30);
-    if (go) { tk.classList.add("float"); tone([220, 175], .16, "sine"); await wait(1300); if (run !== revealRun) return; }
+    if (go) { tk.classList.add("float"); SFX.float(); await wait(1300); if (run !== revealRun) return; }
     else tk.classList.add("gone");
   }
   $("dScore").textContent = after;
@@ -342,7 +372,10 @@ function fillCard(r, p) {
 function next() {
   revealRun++;
   $("dive").hidden = true;
-  setVoyage(ptsOf(S.results));
+  const now = ptsOf(S.results), was = ptsOf(S.results.slice(0, -1));
+  setVoyage(now);
+  if (now > was) SFX.waves();
+  if (islandIdx(now) > islandIdx(was) && S.i < PER_GAME) SFX.island();
   S.i >= PER_GAME ? endGame() : renderPrompt();
 }
 
@@ -383,6 +416,7 @@ function renderEnd() {
     $("nextIn").textContent = `Next voyage in ${Math.floor(ms / 36e5)}h ${Math.floor(ms % 36e5 / 6e4)}m.`;
   } else $("nextIn").textContent = "Practice rounds don't count toward your streak.";
   if (!nxt) confetti();
+  SFX.finale(!nxt);
 }
 
 function shareText() {
@@ -428,6 +462,7 @@ $("snd").onclick = () => {
   sound = !sound;
   $("snd").textContent = sound ? "Sound on" : "Sound off";
   $("snd").setAttribute("aria-pressed", sound);
+  SFX.click();
   const st = load(); st.mute = !sound; save(st);
 };
 
