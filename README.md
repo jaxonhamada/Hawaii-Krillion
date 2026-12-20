@@ -25,9 +25,9 @@ A daily rarity trivia game about Hawaiʻi, in the spirit of Krillion. You get 7 
 
 ## Files
 
-- `index.html`: layout, colours, niho manō patterns, petroglyphs and the island-chain scene (inline SVG)
+- `index.html`: layout, colours, niho manō and kapa patterns, petroglyphs and the island-chain scene (inline SVG)
 - `game.js`: game logic, including the daily prompt pick, answer matching, timer, the dive animation (`buildWorld`, `renderReveal`), the voyage, scoring and streaks. The tiers and islands are the `TIERS` and `ISLANDS` arrays at the top.
-- `prompts.js`: the prompt bank, 71 prompts and about 4,000 answers. Each prompt lists answers in five tiers, common to rare. `"Display|alias|alias"` adds spellings. Matching ignores case, ʻokina, macrons and punctuation, and forgives a small typo on longer names.
+- `prompts.js`: the prompt bank, 70 prompts and about 4,000 answers. Each prompt lists answers in five tiers, common to rare. `"Display|alias|alias"` adds spellings. Matching ignores case, ʻokina, macrons and punctuation, and forgives a small typo on longer names.
 
 ## Run it
 

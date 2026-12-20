@@ -5,16 +5,6 @@
 // macrons, punctuation and spacing, and forgives a small typo on long names.
 window.PROMPTS = [
   {
-    q: "Name a Hawaiian island",
-    t: [
-      ["Oʻahu", "Maui"],
-      ["Hawaiʻi Island|Big Island|Hawaii", "Kauaʻi"],
-      ["Molokaʻi", "Lānaʻi"],
-      ["Niʻihau", "Kahoʻolawe"],
-      ["Nihoa", "Mokumanamana|Necker|Necker Island", "Midway|Kuaihelani|Midway Atoll", "Laysan|Kauō", "Lisianski|Papaʻāpoho", "Kure|Kure Atoll|Hōlanikū", "French Frigate Shoals|Lalo", "Pearl and Hermes|Pearl and Hermes Atoll|Manawai", "Gardner Pinnacles|Pūhāhonu", "Molokini", "Lehua", "Kaʻula", "Ford Island|Mokuʻumeʻume", "Mokoliʻi|Chinamans Hat", "Mokulua|Mokuluas|Moku Nui", "Coconut Island|Moku o Loʻe", "Manana|Rabbit Island", "Mokuʻauia|Goat Island", "Popoiʻa|Flat Island", "Kāohikaipu|Kaohikaipu", "Mokuola|Coconut Island Hilo", "Kapapa", "Mokumanu", "Moku Iki", "Mōkōlea|Mokolea", "Sand Island", "Mokuhoʻoniki|Mokuhooniki", "Maro Reef|Nalukākala"]
-    ]
-  },
-  {
     q: "Name a beach on Oʻahu",
     t: [
       ["Waikīkī"],

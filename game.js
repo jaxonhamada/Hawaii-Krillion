@@ -84,7 +84,13 @@ const dailySet = n => shuffle(P.map((_, i) => i), rng(n * 9973 + 17)).slice(0, P
 
 // ---------- storage ----------
 const KEY = "makai-v1"; // kept from the earlier name so streaks carry over
-function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }
+// Saved games store prompt positions, so bump BANK whenever prompts are removed or reordered.
+const BANK = 2;
+function load() {
+  let d; try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { d = {}; }
+  if (d.bank !== BANK) { delete d.games; delete d.seen; d.bank = BANK; }
+  return d;
+}
 function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {} }
 
 // ---------- state ----------
@@ -233,7 +239,7 @@ function show(id) {
   for (const s of ["home", "play", "end"]) $(s).hidden = s !== id;
   S.mode = id;
 }
-const tiersHTML = () => TIERS.map((t, i) => `<div class="tier t${i}" style="background:${t.color}"><b>${t.pts}</b><small>${t.name}</small></div>`).join("");
+const tiersHTML = () => TIERS.map((t, i) => `<div class="tier t${i}" style="background:${t.color}"><svg class="glyph" viewBox="0 0 80 40" fill="currentColor" aria-hidden="true">${ANIMALS[i]}</svg><b>${t.pts}</b><small>${t.name}</small></div>`).join("");
 
 function renderHome() {
   const d = dayNum();
@@ -574,13 +580,13 @@ function start(data) {
   const st = load();
   if (st.mute) { sound = false; $("snd").textContent = "Sound off"; $("snd").setAttribute("aria-pressed", "false"); }
   renderHome();
-  if (data && data.order && data.order.length && data.day === dayNum() && data.mode !== "home") {
-    S = { ...data, tried: [] };
+  if (data && data.bank === BANK && data.order && data.order.length && data.day === dayNum() && data.mode !== "home") {
+    S = { ...data, tried: [] }; delete S.bank;
     if (S.mode === "end" || S.i >= PER_GAME && S.mode !== "reveal") { S.i = PER_GAME; endGame(); }
     else if (S.mode === "reveal") renderReveal(false);
     else renderPrompt();
   } else if (!st.seenHow) $("how").hidden = false;
 }
-window.claude?.hot?.snapshot?.(() => S);
+window.claude?.hot?.snapshot?.(() => ({ ...S, bank: BANK }));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
