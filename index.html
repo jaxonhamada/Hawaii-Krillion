@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mauka: Daily Hawaiʻi Trivia</title>
+<meta name="claude:search" content="Mauka is a daily Hawaiʻi trivia game. Each day brings seven prompts with thirty seconds each; players type any answer that fits, and rarer answers earn more points and climb higher up Mauna Kea. It is drawn as a flat retro poster of the mountain with observatory domes, palms and an outrigger canoe, like a rarity-scored word game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Josefin+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f3e9d2,#14241f);--ink:light-dark(#1f3b33,#f3e9d2);--mute:light-dark(#4d5f55,#c9c0a8);
+  --card:#22352f;--forest:#1f3b33;--deep:#14241f;--cream:#f3e9d2;--rust:#d9622b;--mustard:#e3a72f;--sea:#2e5e7e;--slate:#3d5f82;
+  --t0:#6a8a63;--t1:#c08a3a;--t2:#c8643a;--t3:#8f3328;--t4:#3d5f82}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--deep)}
+body{margin:0;background:var(--deep);color:var(--cream);font:17px/1.55 "Josefin Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.big{font-family:"Big Shoulders Display","Arial Narrow",sans-serif;font-weight:900;line-height:1.02;margin:0;text-transform:uppercase}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+
+/* Sky band with header and scene */
+.sky{background:var(--mustard);position:relative}
+header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:16px clamp(16px,5vw,60px);color:var(--forest);z-index:2;pointer-events:none}
+header h1{font-size:clamp(34px,5.5vw,52px)}
+header .sub{font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.alt{text-align:right}
+.alt .big{font-size:clamp(32px,5.5vw,52px);display:block}
+.alt .where{font-weight:700;font-size:15px}
+.snd{pointer-events:auto;margin-top:10px;background:transparent;border:2px solid var(--forest);color:var(--forest);font-weight:700;font-size:13px;padding:6px 10px}
+svg.scene{display:block;width:100%;height:clamp(260px,46vw,430px)}
+#marker{transition:transform 1.1s cubic-bezier(.3,1.3,.5,1)}
+.pulse{animation:pulse 1.8s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.cloud{animation:drift 60s linear infinite}
+.cloud.b{animation-duration:85s;animation-delay:-30s}
+@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(960px)}}
+.canoe{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(2px)}}
+
+/* Main column */
+main{max-width:720px;margin:-36px auto 0;padding:0 16px 60px;position:relative;z-index:3}
+.card{background:var(--card);border:2px solid var(--rust);box-shadow:8px 8px 0 var(--rust);padding:22px 24px 24px}
+.card.cream{border-color:var(--cream);box-shadow:none;background:var(--card)}
+.meta{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+.card h2{font-size:clamp(32px,6vw,50px)}
+.card p{margin:12px 0 0;color:#e9dfc4}
+.bar{height:10px;background:#3b4b45;margin-top:18px}
+.bar i{display:block;height:100%;background:var(--mustard);width:100%;transition:width .25s linear}
+.bar.low i{background:var(--rust)}
+
+.tiers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0 0}
+.tier{padding:8px 4px 6px;text-align:center;color:var(--cream)}
+.tier b{display:block;font:800 28px/1 "Big Shoulders Display",sans-serif}
+.tier small{display:block;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.tier.t1{color:var(--forest)}
+
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:stretch}
+.btn{background:var(--cream);color:var(--forest);font:900 clamp(22px,3.4vw,28px)/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;padding:14px 22px;box-shadow:6px 6px 0 var(--rust);min-height:48px}
+.btn:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--rust)}
+.ghost{background:transparent;color:var(--cream);border:2px solid var(--cream);font-weight:700;padding:12px 20px;min-height:48px}
+.link{background:none;color:var(--cream);text-decoration:underline;font-weight:600;padding:10px;display:block;margin:14px auto 0}
+
+form.ans{display:flex;gap:12px;margin-top:18px}
+form.ans input{flex:1;background:var(--card);border:2px solid var(--rust);color:var(--cream);font:600 18px "Josefin Sans",sans-serif;padding:12px 16px;min-height:52px}
+form.ans input::placeholder{color:#8f9a90}
+form.ans .btn{box-shadow:6px 6px 0 var(--rust)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.tried{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:30px}
+.tried span{border:1px solid #6b7a72;color:#c9c0a8;padding:3px 10px;font-size:15px;text-decoration:line-through}
+.hint{color:#c9c0a8;font-size:15px;margin-top:8px;min-height:24px}
+
+.reveal{margin-top:18px}
+.badge{display:inline-block;font:900 30px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;padding:8px 14px 6px;transform:rotate(-2deg);color:var(--cream)}
+.badge.t1{color:var(--forest)}
+.got{font-weight:700;margin-left:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:2px solid #4d5f55;padding:5px 10px;font-weight:600;font-size:15px}
+.chip i{display:inline-block;width:10px;height:10px;margin-right:7px;vertical-align:0}
+.chip small{color:#c9c0a8;margin-left:6px;font-weight:400}
+
+.sum{display:grid;gap:6px;margin-top:16px}
+.sum div{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #34463f;font-size:15px}
+.sum .sq{width:22px;height:22px}
+.sum .q{color:#c9c0a8}
+.sum .q b{color:var(--cream);display:block;font-weight:700}
+.sum .pts{font:800 22px "Big Shoulders Display",sans-serif}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;text-align:center}
+.stats b{display:block;font:900 34px/1 "Big Shoulders Display",sans-serif;color:var(--mustard)}
+.stats small{font-size:13px;color:#c9c0a8}
+
+.modal{position:fixed;inset:0;background:rgba(20,36,31,.72);display:grid;place-items:center;padding:16px;z-index:10}
+.modal[hidden]{display:none}
+.modal .card{max-width:520px;width:100%;box-shadow:10px 10px 0 var(--rust);border-color:var(--cream)}
+.modal ol{padding-left:22px;margin:12px 0 0}
+.modal li{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--cream);color:var(--forest);font-weight:700;padding:10px 16px;z-index:20}
+footer{text-align:center;color:#8f9a90;font-size:13px;padding:0 16px 30px}
+[hidden]{display:none!important}
+
+.confetti{position:fixed;width:8px;height:4px;z-index:9;pointer-events:none;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),70vh) rotate(540deg);opacity:0}}
+
+@media(max-width:560px){
+  form.ans{flex-direction:column}
+  .tier b{font-size:22px}.tier small{font-size:10px;letter-spacing:0}
+  header .sub{font-size:11px}
+  main{margin-top:-20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky">
+  <header>
+    <div>
+      <h1>Mauka</h1>
+      <div class="sub" id="dayline">Day 1 · Hawaiʻi, daily</div>
+    </div>
+    <div class="alt">
+      <span class="big" id="feet">9,200 ft</span>
+      <span class="where" id="where">Hale Pōhaku</span><br>
+      <button class="snd" id="snd" type="button" aria-pressed="true">Sound on</button>
+    </div>
+  </header>
+
+  <svg class="scene" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-label="Mauna Kea rising above the ocean, with observatory domes on the summit and a marker showing how high you have climbed">
+    <rect width="800" height="300" fill="#e3a72f"/>
+    <circle cx="575" cy="78" r="48" fill="#efdcae"/>
+    <g class="cloud"><path d="M0 52 q8 -14 24 -10 q10 -14 28 -4 q16 -2 16 12 z" fill="#efdcae"/></g>
+    <g class="cloud b"><path d="M0 120 q6 -10 18 -8 q8 -10 22 -3 q12 0 12 10 z" fill="#efdcae"/></g>
+
+    <!-- distant Mauna Loa -->
+    <path d="M520 262 C590 220 650 196 720 192 C760 196 790 214 800 222 L800 262Z" fill="#4f7090"/>
+    <!-- Mauna Kea body -->
+    <path d="M120 262 C230 236 300 140 400 104 C500 136 580 236 690 262Z" fill="#3d5f82"/>
+    <!-- snow cap with wavy lower edge -->
+    <path d="M311 165 C340 132 370 112 400 104 C432 114 464 134 492 166
+             C480 160 470 174 458 168 C446 178 436 160 424 170 C414 180 402 160 390 172
+             C378 182 368 162 356 172 C344 180 334 160 322 170 C318 168 314 166 311 165Z" fill="#f3e9d2"/>
+    <!-- cinder cones -->
+    <path d="M338 186 q14 -18 28 0z" fill="#8f4a32"/>
+    <path d="M452 182 q12 -15 24 0z" fill="#8f4a32"/>
+    <path d="M270 222 q16 -18 32 0z" fill="#8f4a32"/>
+    <path d="M510 214 q12 -14 24 0z" fill="#8f4a32"/>
+    <!-- snow contour lines -->
+    <path d="M372 128 q8 4 16 0 M412 122 q8 4 16 0 M352 148 q8 4 16 0 M432 146 q8 4 16 0" stroke="#5b7fa1" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <!-- observatory domes -->
+    <g fill="#ffffff" stroke="#1f3b33" stroke-width="1">
+      <path d="M368 113 a7 7 0 0 1 14 0z"/>
+      <path d="M386 107 a8 8 0 0 1 16 0z"/>
+      <path d="M418 108 a6.5 6.5 0 0 1 13 0z"/>
+      <path d="M436 117 a5.5 5.5 0 0 1 11 0z"/>
+    </g>
+    <path d="M393 100 v-4 M424 103 v-3" stroke="#1f3b33" stroke-width="1.2"/>
+    <!-- summit flag on Puʻu Wēkiu -->
+    <path d="M407 104 v-26" stroke="#1f3b33" stroke-width="1.6"/>
+    <path d="M407 78 l16 4 l-16 5z" fill="#d9622b"/>
+
+    <!-- trail -->
+    <path id="trail" d="M262 248 L300 232 L286 216 L330 200 L318 184 L356 168 L344 150 L378 136 L372 120 L404 106" fill="none" stroke="#f3e9d2" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round" opacity=".85"/>
+
+    <!-- coastal land -->
+    <path d="M0 252 C80 238 160 246 240 250 C340 254 420 246 520 250 C620 254 720 244 800 248 L800 272 L0 272Z" fill="#1f3b33"/>
+    <path d="M196 254 q40 -12 90 -2 q-30 10 -90 2z" fill="#6a8a63"/>
+    <!-- palms -->
+    <g fill="#1f3b33" stroke="#1f3b33">
+      <path d="M150 252 q4 -30 -4 -56" stroke-width="3" fill="none"/>
+      <path d="M146 196 q-20 -6 -32 8 q16 -4 32 -8 q-8 -16 -26 -16 q16 6 26 16 q6 -18 24 -20 q-14 8 -24 20 q22 -4 32 10 q-16 -8 -32 -10z" stroke-width="1.5"/>
+      <path d="M178 252 q-2 -22 6 -42" stroke-width="3" fill="none"/>
+      <path d="M184 210 q-16 -6 -26 4 q12 -2 26 -4 q-4 -14 -20 -16 q12 6 20 16 q6 -14 22 -14 q-12 6 -22 14 q18 -2 26 10 q-12 -6 -26 -10z" stroke-width="1.5"/>
+      <path d="M640 250 q-3 -24 5 -44" stroke-width="3" fill="none"/>
+      <path d="M645 206 q-16 -6 -26 4 q12 -2 26 -4 q-4 -14 -20 -16 q12 6 20 16 q6 -14 22 -14 q-12 6 -22 14 q18 -2 26 10 q-12 -6 -26 -10z" stroke-width="1.5"/>
+    </g>
+    <!-- ocean -->
+    <rect y="270" width="800" height="30" fill="#2e5e7e"/>
+    <path d="M40 282 q8 -4 16 0 M200 290 q8 -4 16 0 M520 286 q8 -4 16 0 M700 292 q8 -4 16 0" stroke="#8fb3c9" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <!-- outrigger canoe -->
+    <g transform="translate(225 0)"><g class="canoe">
+      <path d="M470 276 h70 q-6 8 -16 8 h-42 q-8 0 -12 -8z" fill="#8f3328"/>
+      <path d="M484 276 v-6 M520 276 v-6" stroke="#1f3b33" stroke-width="2"/>
+      <path d="M478 270 h52" stroke="#1f3b33" stroke-width="2"/>
+      <path d="M482 282 h44" stroke="#f3e9d2" stroke-width="1.2" opacity=".5"/>
+      <path d="M492 276 v-24 l18 18 z" fill="#f3e9d2"/>
+    </g></g>
+    <!-- climber marker -->
+    <g id="marker">
+      <circle r="12" fill="none" stroke="#f3e9d2" stroke-width="2" class="pulse"/>
+      <circle r="8" fill="#d9622b" stroke="#f3e9d2" stroke-width="2.5"/>
+    </g>
+  </svg>
+</div>
+
+<main>
+  <!-- Home -->
+  <section id="home">
+    <div class="card">
+      <div class="meta"><span id="homeDay">Day 1</span><span>7 prompts · 30 seconds each</span></div>
+      <h2>Summit Mauna Kea. Skip the obvious answer.</h2>
+      <p>Every prompt has lots of right answers. The rarer the one you name, the higher you climb: every point is 8 feet, starting at Hale Pōhaku, 9,200 ft. Score 576 to stand on Puʻu Wēkiu at 13,803 ft. Wrong answers can be retried until the clock runs out.</p>
+    </div>
+    <div class="tiers" id="tiersHome"></div>
+    <div class="row">
+      <button class="btn" id="startBtn" type="button">Start today's climb</button>
+      <button class="ghost" id="practiceBtn" type="button">Free practice round</button>
+    </div>
+    <button class="link" id="howBtn" type="button">How to play</button>
+  </section>
+
+  <!-- Play -->
+  <section id="play" hidden>
+    <div class="card">
+      <div class="meta"><span id="pNum">1 of 7</span><span id="pClock">30s</span></div>
+      <h2 id="pQ">Prompt</h2>
+      <div class="bar" id="pBar"><i></i></div>
+    </div>
+    <form class="ans" id="ansForm" autocomplete="off">
+      <input id="ansIn" type="text" placeholder="Type an answer" aria-label="Your answer" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+      <button class="btn" type="submit">Submit</button>
+    </form>
+    <div class="hint" id="hint" aria-live="polite"></div>
+    <div class="tried" id="tried"></div>
+    <div class="row"><button class="ghost" id="skipBtn" type="button">Skip</button></div>
+  </section>
+
+  <!-- Reveal -->
+  <section id="reveal" hidden>
+    <div class="card">
+      <div class="meta"><span id="rNum">1 of 7</span><span id="rFeet"></span></div>
+      <h2 id="rQ"></h2>
+    </div>
+    <div class="card cream reveal">
+      <div><span class="badge" id="rBadge">Myna</span><span class="got" id="rGot"></span></div>
+      <p id="rLead">Rarer answers that would have climbed higher</p>
+      <div class="chips" id="rChips"></div>
+    </div>
+    <div class="row"><button class="btn" id="nextBtn" type="button">Next prompt</button></div>
+  </section>
+
+  <!-- End -->
+  <section id="end" hidden>
+    <div class="card">
+      <div class="meta"><span id="eDay">Day 1</span><span id="eMode">Final</span></div>
+      <h2 id="eTitle">You reached Lake Waiau</h2>
+      <p id="eLine"></p>
+      <div class="stats">
+        <div><b id="sPts">0</b><small>points</small></div>
+        <div><b id="sStreak">1</b><small>day streak</small></div>
+        <div><b id="sBest">0</b><small>best climb, ft</small></div>
+      </div>
+    </div>
+    <div class="sum" id="eSum"></div>
+    <div class="row">
+      <button class="btn" id="shareBtn" type="button">Copy result</button>
+      <button class="ghost" id="againBtn" type="button">Free practice round</button>
+    </div>
+    <p class="hint" id="nextIn"></p>
+  </section>
+</main>
+
+<footer>Answers are tiered by hand from most to least guessed. New climb every day at midnight, your time.</footer>
+
+<div class="modal" id="how" hidden role="dialog" aria-modal="true" aria-labelledby="howT">
+  <div class="card">
+    <h2 id="howT">How to play</h2>
+    <ol>
+      <li>You get <b>7 prompts</b> about Hawaiʻi, <b>30 seconds</b> each.</li>
+      <li>Type any answer that fits. Wrong ones don't cost you, so keep guessing until one lands.</li>
+      <li>The <b>rarer</b> your answer, the more points, and the higher you climb Mauna Kea.</li>
+      <li>A new climb drops every day at midnight. Keep your streak going.</li>
+    </ol>
+    <div class="tiers" id="tiersHow"></div>
+    <div class="row"><button class="btn" id="howClose" type="button">Let's climb</button></div>
+  </div>
+</div>
+
+<script src="prompts.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
