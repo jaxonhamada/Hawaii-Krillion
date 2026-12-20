@@ -114,6 +114,15 @@ form.ans input::placeholder{color:#8fb0b6}
 .you::after{content:" ◀"}
 .dtoken{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;background:rgba(11,42,58,.92);border:2px solid var(--lehua);color:#ff8f86;font:800 22px "Big Shoulders Display",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;white-space:nowrap;max-width:80vw;overflow:hidden;text-overflow:ellipsis}
 .dtoken::after{content:" ▼"}
+.dtoken{transition:background-color .35s,border-color .35s,color .35s}
+.dtoken[data-tier]{color:#fff3dc;text-shadow:0 1px 2px rgba(4,18,27,.55)}
+.dtoken[data-tier="0"]{background:var(--t0);border-color:var(--t0)}
+.dtoken[data-tier="1"]{background:var(--t1);border-color:var(--t1)}
+.dtoken[data-tier="2"]{background:var(--t2);border-color:var(--t2)}
+.dtoken[data-tier="3"]{background:var(--t3);border-color:var(--t3)}
+.dtoken[data-tier="4"]{background:var(--t4);border-color:var(--lehua);color:#0b2a3a;text-shadow:none}
+.dtoken.hit{animation:tokhit .35s ease-out}
+@keyframes tokhit{50%{transform:translate(-50%,-50%) scale(1.12)}}
 .dtoken.gone{transition:opacity .4s,transform .4s;opacity:0;transform:translate(-50%,-90%)}
 .dtoken.float{animation:bobfade 1.8s ease-in forwards}
 .dtoken.float::after{content:""}

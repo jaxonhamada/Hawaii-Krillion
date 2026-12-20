@@ -361,7 +361,7 @@ async function renderReveal(animate) {
   const before = ptsOf(S.results.slice(0, -1)), after = ptsOf(S.results);
   const d = $("dive"), tk = $("dToken"), card = $("dCard");
   d.hidden = false; card.hidden = true;
-  tk.className = "dtoken"; tk.textContent = r.answer ? `“${r.answer}”` : (r.timeUp ? "Time's up" : "Skipped");
+  tk.className = "dtoken"; tk.removeAttribute("data-tier"); tk.textContent = r.answer ? `“${r.answer}”` : (r.timeUp ? "Time's up" : "Skipped");
   $("dScore").textContent = before;
   fillCard(r, p);
   const go = animate && !reduced;
@@ -378,15 +378,18 @@ async function renderReveal(animate) {
         const step = now => {
           if (run !== revealRun) return res();
           const f = Math.min(1, (now - t0) / dur), e = f < .5 ? 4 * f ** 3 : 1 - (-2 * f + 2) ** 3 / 2;
-          camTo(-30 + (target + 30) * e);
+          const m = -30 + (target + 30) * e;
+          camTo(m);
+          tierTint(tk, TIERS.reduce((k, t, i) => m >= t.depth - 1 ? i : k, -1));
           if (now - lastB > 260 && f < .92) { bubbles(2); SFX.bubble(); lastB = now; }
           f < 1 ? requestAnimationFrame(step) : res();
         };
         requestAnimationFrame(step);
       });
       if (run !== revealRun) return;
-      await wait(250);
+      await wait(550);
     } else camTo(target);
+    tierTint(tk, r.tier);
     tk.classList.add("gone");
     SFX.land(r.tier);
     if (r.tier >= 3 && go) confetti();
@@ -399,6 +402,13 @@ async function renderReveal(animate) {
   card.hidden = false;
   $("nextBtn").textContent = S.i >= PER_GAME ? "See your voyage" : "Sail on";
   setTimeout(() => $("nextBtn").focus({ preventScroll: true }), 50);
+}
+
+// The sinking answer box takes on the colour of each tier line it passes.
+function tierTint(tk, i) {
+  if (i < 0 || tk.dataset.tier === String(i)) return;
+  tk.dataset.tier = i;
+  tk.classList.remove("hit"); void tk.offsetWidth; tk.classList.add("hit");
 }
 
 const QUIPS = ["A common catch. Most people thought of it.", "A little deeper than most.", "Genuinely uncommon. Nice pull.", "Deep water. Few people come down here.", "Manō territory. Hardly anyone finds this one."];
