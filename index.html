@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kamaʻāina: Daily Hawaiʻi Trivia</title>
 <meta name="claude:search" content="Kamaʻāina is a daily Hawaiʻi trivia game. Each day brings seven prompts with thirty seconds each; players type any answer that fits, and rarer answers sink deeper in a scrolling dive past reef fish, octopus, turtle, whale and shark, and sail a voyaging canoe farther up the island chain. It is drawn as a flat sunset poster of the Hawaiian islands with niho manō patterns and petroglyphs, like Krillion.">
+<meta name="description" content="A daily Hawaiʻi trivia game. Seven prompts, thirty seconds each. The rarer your answer, the deeper it sinks and the farther your canoe sails.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kamaʻāina: Daily Hawaiʻi Trivia">
+<meta property="og:description" content="Seven prompts a day. The rarer your answer, the farther your waʻa sails.">
+<!-- Link previews need full addresses: change both if the site moves. -->
+<meta property="og:url" content="https://jaxonhamada.github.io/Hawaii-Krillion/">
+<meta property="og:image" content="https://jaxonhamada.github.io/Hawaii-Krillion/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A voyaging canoe sailing past the Hawaiian islands at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ef7d5a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Josefin+Sans:wght@400;600;700&display=swap">
@@ -151,6 +165,13 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .dcard .lead{color:var(--mute);font-size:14px;margin:18px 0 0}
 .dcard .chips,.dcard .row{justify-content:center}
 .dcard .chip{background:rgba(11,42,58,.8)}
+/* "That should count": guesses that didn't score */
+.misses{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:center}
+.miss{background:transparent;color:var(--cream);border:2px dashed var(--gold);padding:8px 12px;min-height:44px;font-size:15px;overflow-wrap:anywhere}
+.miss b{color:var(--gold);margin-left:6px}
+.miss:disabled{border-style:solid;border-color:var(--line);cursor:default}
+.miss:disabled b{color:#9fe3e6}
+.dcard .missnote{margin:8px 0 0;font-size:14px;color:var(--mute)}
 .badge{display:inline-block;font:900 30px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;padding:8px 14px 6px;transform:rotate(-2deg);color:var(--cream)}
 .badge.t4{color:var(--isle);box-shadow:inset 0 0 0 3px var(--lehua)}
 .got{font-weight:700;margin-left:8px}
@@ -299,7 +320,7 @@ footer{text-align:center;color:#7fa3ab;font-size:13px;padding:0 16px 30px}
     </div>
     <div class="kapa thin" aria-hidden="true" style="margin-top:14px"></div>
     <form class="ans" id="ansForm" autocomplete="off">
-      <input id="ansIn" type="text" placeholder="Type an answer" aria-label="Your answer" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+      <input id="ansIn" type="text" maxlength="80" placeholder="Type an answer" aria-label="Your answer" autocapitalize="off" spellcheck="false" enterkeyhint="go">
       <button class="btn" type="submit">Submit</button>
     </form>
     <div class="hint" id="hint" aria-live="polite"></div>
@@ -352,6 +373,7 @@ footer{text-align:center;color:#7fa3ab;font-size:13px;padding:0 16px 30px}
     <div class="quip" id="dQuip"></div>
     <p class="lead" id="dLead"></p>
     <div class="chips" id="dChips"></div>
+    <div id="dMissed" hidden></div>
     <div class="row"><button class="btn" id="nextBtn" type="button">Sail on</button></div>
   </div>
 </div>
@@ -372,6 +394,8 @@ footer{text-align:center;color:#7fa3ab;font-size:13px;padding:0 16px 30px}
 </div>
 
 <script src="prompts.js"></script>
+<script src="backend.js"></script>
+<script src="missed.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
