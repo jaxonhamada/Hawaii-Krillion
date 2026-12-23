@@ -28,7 +28,14 @@
 .bform select{display:block;width:100%;margin-top:6px;background:var(--deep);color:var(--cream);border:2px solid var(--line);font:600 17px "Josefin Sans",sans-serif;padding:10px 12px;min-height:48px}
 .bform select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .bname{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px}
-.bname b{font:900 30px/1.1 "Big Shoulders Display",sans-serif;color:var(--gold)}
+.bname input{flex:1 1 200px;background:var(--deep);color:var(--cream);border:2px solid var(--line);font:600 17px "Josefin Sans",sans-serif;padding:10px 12px;min-height:48px}
+.bname input::placeholder{color:#8fb0b6}
+.bname input[aria-invalid]{border-color:#ff8f86}
+.card .boops{color:#ff8f86;font-weight:700;margin:6px 0 0}
+.boops:empty{display:none}
+.bpick{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:700}
+.bpick select{flex:0 1 260px;background:var(--deep);color:var(--cream);border:2px solid var(--line);font:600 17px "Josefin Sans",sans-serif;padding:8px 12px;min-height:44px}
+.bpick select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .bname .ghost{padding:8px 14px;min-height:44px}
 .blinks{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px}
 .blinks .link{margin:0;padding:10px 0;text-align:left}

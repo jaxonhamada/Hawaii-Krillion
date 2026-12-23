@@ -6,7 +6,7 @@ window.BOARD_DATA = {
     ["hawaii", "Hawaiʻi Island"], ["maui", "Maui"], ["lanai", "Lānaʻi"], ["molokai", "Molokaʻi"],
     ["oahu", "Oʻahu"], ["kauai", "Kauaʻi"], ["niihau", "Niʻihau"], ["away", "Away from home"]
   ],
-  // Nicknames are built from these words only, so nobody can post a real name or a rude one.
+  // Words for "Pick one for me", for players who don't want to type a name.
   adjectives: ["Swift", "Sunny", "Salty", "Brave", "Mellow", "Lucky", "Quiet", "Golden", "Windward", "Leeward", "Upcountry", "Starlit", "Steady", "Clever", "Gentle", "Bold", "Misty", "Cruising", "Hungry", "Sandy", "Cheerful", "Barefoot", "Early", "Deep-Sea"],
   animals: ["Honu", "Heʻe", "ʻIwa", "Nēnē", "Pueo", "Koholā", "Naiʻa", "ʻOpihi", "Kōlea", "ʻIʻiwi", "ʻApapane", "Moʻo", "ʻUlua", "Āholehole", "Manini", "Kala", "Uhu", "ʻŌʻō", "Hīnālea", "Pāpaʻi", "Wana", "ʻAlae", "Aeʻo", "ʻAmaʻama"],
   // [id, name, island]. High schools only, open or closed, since people play for where they grad.

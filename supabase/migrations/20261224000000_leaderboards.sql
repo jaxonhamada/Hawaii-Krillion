@@ -2,8 +2,8 @@
 -- Plain Postgres, written for Supabase. The page can call only the three boards_* functions
 -- at the bottom; it can't read or write a table.
 --
--- What is stored about a player: a scrambled random key, a nickname made of word numbers,
--- an island and, if they pick one, a school. No name, email, age, answers or typed text.
+-- What is stored about a player: a scrambled random key, the name they typed, an island
+-- and, if they pick one, a school. No email, age or answers.
 -- Scores are deleted after 35 days, and so are players with no scores left.
 
 create schema if not exists game;
@@ -32,12 +32,10 @@ insert into game.board_schools values
 
 create table game.board_players (
   key_hash   bytea primary key,             -- SHA-256 of the random key kept in the player's browser
-  adjective  smallint not null check (adjective between 0 and 23),
-  animal     smallint not null check (animal between 0 and 23),
-  num        smallint not null check (num between 1 and 99),
+  name       text not null,                 -- as typed, after game.board_clean_name
   island     text not null references game.board_islands,
   school     text references game.board_schools,
-  hidden     boolean not null default false -- set to true to take a cheater off every board
+  hidden     boolean not null default false -- set to true to take a cheater or a bad name off every board
 );
 
 -- The crew is copied onto each score, so changing crews affects the next voyage, not past ones.
@@ -55,6 +53,50 @@ alter table game.board_islands enable row level security;
 alter table game.board_schools enable row level security;
 alter table game.board_players enable row level security;
 alter table game.board_scores  enable row level security;
+
+-- Words that can't be in a name. Names here are often Hawaiian, Japanese or Filipino, so a word
+-- is matched anywhere only if it's never part of a real name. The rest must stand alone:
+-- that keeps Fukuda, Matsushita, Yoshitaka, Dickson and Cockett. Add words with an insert.
+create table game.board_blocked_words (word text primary key, anywhere boolean not null);
+alter table game.board_blocked_words enable row level security;
+insert into game.board_blocked_words
+select w, true from unnest(string_to_array(
+  'fuck,phuck,fuq,nigger,nigga,faggot,cunt,bitch,biatch,pussy,asshole,whore,slut,blowjob,handjob,porn,hitler,retard,molest,jizz,dildo,vagina,wetback,beaner,tranny,childsex,killyourself,shithead,bullshit,dipshit', ',')) w
+union all
+select w, false from unnest(string_to_array(
+  'rapist,fuk,fuker,fukin,fukyou,fck,fcker,fcku,fku,stfu,gtfo,wtf,shit,shitty,shits,shyt,dick,dicks,dickhead,cock,cocks,cocksucker,penis,cum,cums,cumming,anal,anus,tits,titties,boob,boobs,boner,sex,sexy,sexx,nude,nudes,nazi,kkk,rape,raped,raper,fag,fags,dyke,homo,gook,chink,jap,japs,kike,spic,coon,negro,niga,nig,ass,asses,dumbass,jackass,fatass,kys,suicide,pedo,pedophile,puta,puto,pendejo,hoes,thot,milf,twat,wank,wanker,semen,sperm,orgasm,ule,kohe,isis', ',')) w;
+
+-- Tidies a typed name, or returns null if it can't be used.
+create function game.board_clean_name(p_name text) returns text
+language plpgsql stable set search_path = '' as $$
+declare
+  v_name text := btrim(regexp_replace(normalize(p_name, NFC), '[[:space:]]+', ' ', 'g'));
+  v_flat text;
+  v_leet text;
+  v_joined text;
+  v_words text[];
+begin
+  -- 2 to 20 letters, numbers, spaces and - _ . ' marks, with no phone-length run of digits.
+  if v_name is null or char_length(v_name) not between 2 and 20
+     or v_name !~ '^[A-Za-z0-9À-ÖØ-öø-ɏʻʼ‘’''._ -]+$' or v_name !~ '[A-Za-zÀ-ÖØ-öø-ɏ]'
+     or regexp_replace(v_name, '[^0-9]', '', 'g') ~ '[0-9]{7}' then
+    return null;
+  end if;
+  -- Compare without accents, ʻokina, look-alike numbers or stretched letters.
+  v_flat := lower(regexp_replace(normalize(v_name, NFD), '[\u0300-\u036f''ʻʼ‘’]', '', 'g'));
+  v_flat := regexp_replace(v_flat, '([a-z])\1{2,}', '\1', 'g');
+  v_leet := translate(regexp_replace(v_flat, '\m[0-9]+\M', ' ', 'g'), '013457', 'oieast');
+  v_words := regexp_split_to_array(v_leet, '[^a-z]+')                                     -- sh1t
+          || regexp_split_to_array(regexp_replace(v_flat, '[0-9]+', ' ', 'g'), '[^a-z]+'); -- shit69
+  v_joined := regexp_replace(v_leet, '[^a-z]', '', 'g');
+  if v_leet ~ '^([^a-z]*\m[a-z]\M)+[^a-z]*$' then v_words := v_words || v_joined; end if;  -- s h i t
+  if exists (select 1 from game.board_blocked_words b, unnest(v_words) w
+             where w = b.word or b.anywhere and (position(b.word in w) > 0 or position(b.word in v_joined) > 0)) then
+    return null;
+  end if;
+  return v_name;
+end
+$$;
 
 -- Day 1 is 2026-12-20. A new voyage starts at each player's own midnight, so a day is
 -- open while it is that date anywhere on Earth (UTC-12 to UTC+14).
@@ -103,12 +145,12 @@ $$;
 -- are the tiers), and only a player's first score of the day counts.
 create function public.boards_submit(
   p_key uuid, p_day integer, p_tiers integer[],
-  p_adjective integer, p_animal integer, p_num integer,
-  p_island text, p_school text default null
+  p_name text, p_island text, p_school text default null
 ) returns jsonb
 language plpgsql volatile security definer set search_path = '' as $$
 declare
   v_hash bytea := sha256(convert_to(p_key::text, 'utf8'));
+  v_name text := game.board_clean_name(p_name);
   v_points integer;
 begin
   if p_key is null or p_day is null or not game.board_day_is_open(p_day) then
@@ -118,14 +160,20 @@ begin
      or exists (select 1 from unnest(p_tiers) t where t is null or t not between -1 and 4) then
     raise exception 'bad results';
   end if;
+  if v_name is null then
+    raise exception 'name not allowed' using errcode = '22023';
+  end if;
+  -- Keys are made up by the browser, so a whole-game cap is what protects the free database.
+  if (select count(*) from game.board_scores where day = p_day) >= 20000 then
+    raise exception 'too many scores today';
+  end if;
   select sum(case t when 0 then 10 when 1 then 30 when 2 then 60 when 3 then 85 when 4 then 100 else 0 end)
     into v_points from unnest(p_tiers) t;
 
-  insert into game.board_players as p (key_hash, adjective, animal, num, island, school)
-  values (v_hash, p_adjective, p_animal, p_num, p_island, p_school)
+  insert into game.board_players as p (key_hash, name, island, school)
+  values (v_hash, v_name, p_island, p_school)
   on conflict (key_hash) do update
-    set adjective = excluded.adjective, animal = excluded.animal, num = excluded.num,
-        island = excluded.island, school = excluded.school;
+    set name = excluded.name, island = excluded.island, school = excluded.school;
 
   insert into game.board_scores (day, key_hash, points, island, school)
   values (p_day, v_hash, v_points, p_island, p_school)
@@ -139,15 +187,16 @@ begin
 end
 $$;
 
--- Everything the boards screen shows for one day. Schools are never shown beside a player.
-create function public.boards_read(p_day integer, p_key uuid default null) returns jsonb
+-- Everything the boards screen shows for one day. With p_island, the player list covers only
+-- that island; without it, everyone. Schools are never shown beside a player.
+create function public.boards_read(p_day integer, p_key uuid default null, p_island text default null) returns jsonb
 language sql stable security definer set search_path = '' as $$
   with ranked as (
-    select s.key_hash, s.points, s.island, p.adjective, p.animal, p.num,
+    select s.key_hash, s.points, s.island, p.name,
            rank() over (order by s.points desc) as place,
            s.key_hash = sha256(convert_to(p_key::text, 'utf8')) as me
     from game.board_scores s join game.board_players p using (key_hash)
-    where s.day = p_day and not p.hidden
+    where s.day = p_day and not p.hidden and (p_island is null or s.island = p_island)
   ), listed as (
     select * from ranked order by place, me desc nulls last, key_hash limit 20
   )
@@ -155,7 +204,7 @@ language sql stable security definer set search_path = '' as $$
     'total', (select count(*) from ranked),
     'players', coalesce((
       select jsonb_agg(jsonb_build_object('place', place, 'points', points, 'island', island,
-               'adjective', adjective, 'animal', animal, 'num', num, 'me', coalesce(me, false))
+               'name', name, 'me', coalesce(me, false))
              order by place, me desc nulls last, key_hash)
       from (select * from listed union select * from ranked where me) t), '[]'),
     'islands', jsonb_build_object('day', game.board_crews('island', p_day, p_day),
@@ -170,6 +219,6 @@ language sql volatile security definer set search_path = '' as $$
   delete from game.board_players where key_hash = sha256(convert_to(p_key::text, 'utf8'))
 $$;
 
-revoke all on function game.board_day_is_open, game.board_crew_day, game.board_crews from public;
+revoke all on function game.board_clean_name, game.board_day_is_open, game.board_crew_day, game.board_crews from public;
 revoke all on function public.boards_submit, public.boards_read, public.boards_leave from public;
 grant execute on function public.boards_submit, public.boards_read, public.boards_leave to anon;

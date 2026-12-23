@@ -32,8 +32,10 @@ A daily rarity trivia game about Hawaiʻi, in the spirit of Krillion. You get 7 
 - `supabase/migrations/`: the database tables and functions
 - `share.png`, `icon.svg`, `icon.png`: link preview and tab icons
 - `prompts.js`: the prompt bank, 70 prompts and about 15,800 answers. Each prompt lists answers in five tiers, common to rare. `"Display|alias|alias"` adds spellings. Matching ignores case, ʻokina, macrons and punctuation, and forgives a small typo on longer names.
-- `boards.js`, `boards-data.js`, `boards.css`: leaderboards (islands, schools and players), with the lists of islands, schools and nickname words. They stay hidden until the database is connected. Set `window.BOARDS_SAMPLE = true` before `boards.js` loads to see them with made-up scores.
-- `supabase/migrations/20261224000000_leaderboards.sql`: the leaderboard tables and rules. To take a cheater off the boards, set `hidden = true` on their row in `game.board_players`.
+- `facts.js`: the one-line facts on the reveal card, grouped by prompt, with the source each was checked against. An answer without its own fact shows one about another answer to the same prompt.
+- `audio/`: recordings of Hawaiian words by a speaker. `word-list.csv` is the list to read. Name each file by its number (`001.mp3`), put it in this folder, then run `node tools/recordings.js build`. A "Hear it" button appears on answers that have a recording. After adding facts or answers, `node tools/recordings.js list` adds the new words to the end of the list.
+- `boards.js`, `boards-data.js`, `boards.css`: leaderboards (islands, schools and players), with the lists of islands, schools and suggested names. They stay hidden until the database is connected. Set `window.BOARDS_SAMPLE = true` before `boards.js` loads to see them with made-up scores.
+- `supabase/migrations/20261224000000_leaderboards.sql`: the leaderboard tables and rules. To take a cheater or a bad name off the boards, set `hidden = true` on their row in `game.board_players`. To block a word in names, add it to `game.board_blocked_words`.
 - `test/`: `node test/boards-data.test.js` checks that the lists and the SQL match; `test/leaderboards.test.sql` tests the rules on an empty local Postgres.
 
 ## Missed answers
@@ -55,6 +57,6 @@ Each browser counts once per answer, using a random id. No names or accounts are
 
 ## Run it
 
-There's no build step. Open `index.html` in a browser, or serve the folder with `npx serve .`. It also works on GitHub Pages: Settings → Pages → deploy from `main`.
+There's no build step. Open `index.html` in a browser, or serve the folder with `npx serve .`. The public site is served by GitHub Pages from `main`, at https://jaxonhamada.github.io/kamaaina/. Every push to `main` goes live within a few minutes.
 
 Day 1 is 2026-12-20 (`LAUNCH` in `game.js`). Each day picks 7 prompts from the bank with a date seed, so everyone gets the same set. Streaks and results are kept in the browser's localStorage.

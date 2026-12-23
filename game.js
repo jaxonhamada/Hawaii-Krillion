@@ -75,6 +75,41 @@ function match(pi, raw) {
   return best;
 }
 
+// ---------- facts and recordings ----------
+// REVEAL_FACTS (facts.js) is grouped by prompt text, so new or reordered prompts don't break it.
+const FACT_INDEX = P.map(p => {
+  const m = new Map();
+  for (const g of window.REVEAL_FACTS || []) {
+    if (!g.q.some(s => p.q.includes(s))) continue;
+    for (const [name, v] of Object.entries(g.f)) if (!m.has(name)) m.set(name, Array.isArray(v) ? v[0] : v);
+  }
+  const answers = new Set(p.t.flat().map(e => e.split("|")[0].trim()));
+  for (const name of m.keys()) if (!answers.has(name)) m.delete(name);
+  return m;
+});
+// The answer's own fact, or one about another answer to the same prompt. The pick
+// depends only on the answer, so a page reload shows the same one.
+function factFor(pi, answer) {
+  const m = FACT_INDEX[pi];
+  if (m.has(answer)) return { name: answer, text: m.get(answer), own: true };
+  const names = [...m.keys()];
+  if (!names.length) return null;
+  const n = [...(answer || "")].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7);
+  const name = names[n % names.length];
+  return { name, text: m.get(name), own: false };
+}
+// RECORDINGS (audio/recordings.js) maps an answer, in lower case, to a file in audio/. No recording, no button.
+let voice = null;
+const recordingOf = name => { const k = name.toLowerCase(), all = window.RECORDINGS || {}; return Object.hasOwn(all, k) ? all[k] : null; };
+function stopVoice() { if (voice) { voice.pause(); voice = null; } }
+function playVoice(name) {
+  stopVoice();
+  const file = recordingOf(name);
+  if (!file) return;
+  voice = new Audio("audio/" + encodeURIComponent(file));
+  voice.play().catch(() => toastMsg("That recording couldn't play."));
+}
+
 // ---------- daily seed ----------
 const today = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
 const dayNum = () => Math.max(1, Math.round((today() - LAUNCH) / 864e5) + 1);
@@ -434,6 +469,12 @@ function fillCard(r, p) {
     $("dPts").innerHTML = "<em>+0 pts</em>";
     $("dQuip").textContent = "";
   }
+  const hear = $("dHear"), said = r.answer && recordingOf(r.answer);
+  hear.hidden = !said;
+  if (said) { hear.setAttribute("aria-label", `Hear ${r.answer}`); hear.onclick = () => playVoice(r.answer); }
+  const fact = factFor(r.p, r.answer);
+  $("dFact").hidden = !fact;
+  $("dFact").innerHTML = fact ? `<b>${fact.own ? "Did you know?" : `About ${esc(fact.name)}`}</b>${esc(fact.text)}` : "";
   const from = r.tier >= 4 ? [] : r.tier >= 0 ? [4, 3, 2, 1].filter(x => x > r.tier) : [0, 1, 2, 3, 4];
   const picks = [];
   for (const x of from) {
@@ -447,6 +488,7 @@ function fillCard(r, p) {
 
 function next() {
   revealRun++;
+  stopVoice();
   $("dive").hidden = true;
   const now = ptsOf(S.results), was = ptsOf(S.results.slice(0, -1));
   setVoyage(now);

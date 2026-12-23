@@ -5,7 +5,7 @@
 // Scores live in the database behind window.Backend (backend.js). Without a database the
 // boards stay hidden, unless the page sets window.BOARDS_SAMPLE = true, which shows made-up scores.
 window.Boards = (() => {
-const D = window.BOARD_DATA, KEY = "kamaaina-boards-v1", NEED = 5, WORDS = { adjective: D.adjectives, animal: D.animals };
+const D = window.BOARD_DATA, KEY = "kamaaina-boards-v1", NEED = 5, NAME_MAX = 20;
 const ISLE = Object.fromEntries(D.islands), SCHOOL = Object.fromEntries(D.schools.map(s => [s[0], s[1]]));
 const STATE = "Statewide";
 const SAMPLE = !!window.BOARDS_SAMPLE;
@@ -16,19 +16,27 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 const box = () => document.getElementById("boards");
 
 // ---------- this browser's player: a random key, a made-up nickname and a crew ----------
-const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
+const load = () => { try { const m = JSON.parse(localStorage.getItem(KEY)); return m?.name ? m : null; } catch { return null; } };
 const store = me => { try { me ? localStorage.setItem(KEY, JSON.stringify(me)) : localStorage.removeItem(KEY); } catch {} };
-const newName = () => ({ adjective: rand(D.adjectives.length), animal: rand(D.animals.length), num: 1 + rand(68) });
-const nameOf = p => `${WORDS.adjective[p.adjective] ?? ""} ${WORDS.animal[p.animal] ?? ""} ${p.num}`;
+const pick = a => a[rand(a.length)];
+const newName = () => { let n; do n = `${pick(D.adjectives)} ${pick(D.animals)}`; while (n.length > NAME_MAX); return n; };
+const tidy = s => String(s || "").normalize("NFC").replace(/\s+/g, " ").trim();
+// The database makes the final call (game.board_clean_name). This only catches the simple cases early.
+function nameProblem(n) {
+  if (n.length < 2 || n.length > NAME_MAX) return `Names are 2 to ${NAME_MAX} letters long.`;
+  if (!/^[A-Za-z0-9À-ÖØ-öø-ɏʻʼ‘’'._ -]+$/.test(n) || !/[A-Za-zÀ-ÖØ-öø-ɏ]/.test(n)) return "Use letters, numbers and spaces.";
+  if (/\d{7}/.test(n.replace(/\D/g, ""))) return "Leave out phone numbers.";
+  return "";
+}
 function newKey() {
   if (crypto.randomUUID) return crypto.randomUUID();
   const h = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20)}`;
 }
 
-let me = load(), draft = null;
+let me = load(), draft = null, oops = "";
 let screen = "home", day = 1, game = null; // game: today's finished voyage, if there is one
-let open = false, tab = "islands", span = "day", data = null, status = "", run = 0;
+let open = false, tab = "players", isle = "", span = "day", data = null, status = "", run = 0;
 
 // ---------- talking to the database ----------
 const api = SAMPLE ? sampleApi() : {
@@ -37,17 +45,22 @@ const api = SAMPLE ? sampleApi() : {
   leave: a => Backend.rpc("boards_leave", a)
 };
 async function post() {
-  if (!me || !game || me.posted === game.day) return;
-  await api.submit({ p_key: me.key, p_day: game.day, p_tiers: game.tiers, p_adjective: me.adjective, p_animal: me.animal, p_num: me.num, p_island: me.island, p_school: me.school || null });
-  me.posted = game.day; me.sailed = { island: me.island, school: me.school }; store(me);
+  if (!me || !game || me.posted === game.day && !me.changed) return;
+  await api.submit({ p_key: me.key, p_day: game.day, p_tiers: game.tiers, p_name: me.name, p_island: me.island, p_school: me.school || null });
+  if (me.posted !== game.day) me.sailed = { island: me.island, school: me.school }; // a name change keeps today's crew
+  me.posted = game.day; me.changed = false; store(me);
 }
 async function refresh() {
   const r = ++run;
+  keepForm();
   if (!data) status = "Loading the boards…";
   draw();
   try {
-    await post();
-    const got = await api.read({ p_day: day, p_key: me ? me.key : null });
+    try { await post(); } catch (e) {
+      if (!/name not allowed/.test(e.message)) throw e;
+      if (r === run) { draft = { ...me }; oops = "That name can't go on the boards. Try another."; }
+    }
+    const got = await api.read({ p_day: day, p_key: me ? me.key : null, p_island: isle || null });
     if (r !== run) return;
     data = got; status = "";
   } catch {
@@ -63,11 +76,11 @@ const seg = (name, now, opts, small) => `<div class="bseg${small ? " small" : ""
 const row = (cls, rk, nm, sub, sc, pct) => `<li class="${cls}"><span class="rk">${rk}</span><span class="nm">${esc(nm)}${sub ? `<small>${esc(sub)}</small>` : ""}</span><span class="sc">${sc}</span>${pct == null ? "" : `<span class="tr" aria-hidden="true"><i style="width:${Math.max(1, Math.min(100, pct)).toFixed(1)}%"></i></span>`}</li>`;
 
 function playersHTML() {
-  if (!data.players.length) return `<p class="bline">Nobody has posted a score yet today.</p>`;
-  const mine = data.players.find(p => p.me);
-  let h = mine ? `<p class="bline">You're number ${mine.place} of ${plural(data.total, "player")} today.</p>` : "";
-  h += `<ol class="blist">${data.players.map((p, i) => row((p.me ? "me" : "") + (i >= 20 ? " gap" : ""), p.place, nameOf(p) + (p.me ? " (you)" : ""), ISLE[p.island], p.points)).join("")}</ol>`;
-  return h;
+  const where = isle === "away" ? "away from home" : isle ? `on ${ISLE[isle]}` : "in all Hawaiʻi", mine = data.players.find(p => p.me);
+  let h = `<label class="bpick">Show<select id="bIsle"><option value="">All Hawaiʻi</option>${D.islands.map(([v, t]) => `<option value="${v}"${v === isle ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+  if (!data.players.length) return h + `<p class="bline">${isle ? `Nobody ${where} has posted a score yet today.` : "Nobody has posted a score yet today."}</p>`;
+  if (mine) h += `<p class="bline">You're number ${mine.place} of ${plural(data.total, "player")} ${where} today.</p>`;
+  return h + `<ol class="blist">${data.players.map((p, i) => row((p.me ? "me" : "") + (i >= 20 ? " gap" : ""), p.place, p.name + (p.me ? " (you)" : ""), isle ? "" : ISLE[p.island], p.points)).join("")}</ol>`;
 }
 
 // The rivalry in one line: my crew against the next one up, or the one chasing it.
@@ -110,12 +123,13 @@ function formHTML() {
   const posted = me && game && me.posted === game.day;
   return `<form class="card bform" id="bForm">
     <h2>${me ? "Change your crew" : "Sail for your island"}</h2>
-    <p>${me ? (posted ? "Today's score stays with the crew you posted it for. Changes start with your next voyage." : "Changes count from your next posted score.") : "Post your daily score for your island and your school. Five players put a school on the board."}</p>
-    <label id="bNick">Your nickname</label>
-    <div class="bname"><b aria-live="polite" aria-labelledby="bNick">${esc(nameOf(f))}</b><button class="ghost" type="button" data-act="reroll">Try another</button></div>
+    <p>${me ? (posted ? "A new name shows right away. Today's score stays with the crew you posted it for, so a new crew starts with your next voyage." : "Changes count from your next posted score.") : "Post your daily score for your island and your school. Five players put a school on the board."}</p>
+    <label for="bName">Name <small>Everyone can see it, so use a nickname, not your full name.</small></label>
+    <div class="bname"><input id="bName" type="text" maxlength="${NAME_MAX}" autocomplete="off" spellcheck="false" placeholder="Type a name" value="${esc(f.name || "")}"${oops ? ' aria-invalid="true"' : ""} aria-describedby="bOops"><button class="ghost" type="button" data-act="reroll">Pick one for me</button></div>
+    <p class="boops" id="bOops" role="alert">${esc(oops)}</p>
     <label>Island<select id="bIsland" required>${opt("", "Choose your island", f.island || "")}${D.islands.map(([v, t]) => opt(v, t, f.island)).join("")}</select></label>
     <label>What school you grad? <small>Or go to now. You can leave this blank.</small><select id="bSchool">${opt("", "No school", f.school || "")}${groups.map(([g, t]) => { const s = D.schools.filter(x => x[2] === g).sort((a, b) => a[1].replace(/^ʻ/, "").localeCompare(b[1].replace(/^ʻ/, ""), "haw")); return s.length ? `<optgroup label="${esc(t)}">${s.map(x => opt(x[0], x[1], f.school)).join("")}</optgroup>` : ""; }).join("")}</select></label>
-    <p class="bnote">We keep a nickname, island, school and score, and delete scores after 35 days. We never ask for your name or email, and your school is never shown next to your nickname.</p>
+    <p class="bnote">We keep your name, island, school and score, and delete scores after 35 days. Your school is never shown next to your name.</p>
     <div class="row"><button class="btn" type="submit">${me ? "Save" : game ? "Post my score" : "Join the boards"}</button>${me ? `<button class="ghost" type="button" data-act="cancel">Cancel</button>` : ""}</div>
     ${me ? `<button class="link" type="button" data-act="leave">Leave the boards and delete my scores</button>` : ""}
   </form>`;
@@ -128,19 +142,19 @@ function draw() {
   const hb = document.getElementById("boardsBtn");
   if (hb) { hb.hidden = !on(); hb.setAttribute("aria-expanded", open); }
   if (!show) return;
-  if (!me && !draft) draft = newName();
+  if (!me && !draft) draft = {};
   let body = status ? `<p class="bline" role="status">${esc(status)}</p>${data || /^Loading/.test(status) ? "" : `<div class="row"><button class="ghost" type="button" data-act="retry">Try again</button></div>`}`
     : data ? (tab === "players" ? playersHTML() : crewsHTML(tab === "islands" ? "island" : "school")) : "";
   el.innerHTML = `${draft ? formHTML() + '<div style="height:28px"></div>' : ""}
     <div class="bhead"><h2>Leaderboards</h2>${SAMPLE ? '<span class="bsample">Sample scores, for preview</span>' : ""}</div>
-    ${seg("tab", tab, [["islands", "Islands"], ["schools", "Schools"], ["players", "Players"]])}
+    ${seg("tab", tab, [["players", "Players"], ["islands", "Island vs island"], ["schools", "School vs school"]])}
     ${body}
-    ${me && !draft ? `<div class="blinks"><button class="link" type="button" data-act="edit">${esc(nameOf(me))}, sailing for ${esc([ISLE[me.island], SCHOOL[me.school]].filter(Boolean).join(" and "))}. Change crew</button></div>` : ""}`;
+    ${me && !draft ? `<div class="blinks"><button class="link" type="button" data-act="edit">${esc(me.name)}, sailing for ${esc([ISLE[me.island], SCHOOL[me.school]].filter(Boolean).join(" and "))}. Change name or crew</button></div>` : ""}`;
 }
 
 function keepForm() { // typed choices survive a redraw
   const i = document.getElementById("bIsland"), s = document.getElementById("bSchool");
-  if (draft && i) { draft.island = i.value; draft.school = s.value; }
+  if (draft && i) { draft.name = document.getElementById("bName").value; draft.island = i.value; draft.school = s.value; }
 }
 function redraw(focus) { keepForm(); draw(); if (focus) box().querySelector(focus)?.focus({ preventScroll: true }); }
 
@@ -165,20 +179,27 @@ function wire() {
     if (b.dataset.tab) { tab = b.dataset.tab; return redraw(`[data-tab=${tab}]`); }
     if (b.dataset.span) { span = b.dataset.span; return redraw(`[data-span=${span}]`); }
     const act = b.dataset.act;
-    if (act === "reroll") { keepForm(); Object.assign(draft, newName()); draw(); el.querySelector("[data-act=reroll]").focus({ preventScroll: true }); }
-    if (act === "edit") { draft = { ...me }; draw(); document.getElementById("bForm").scrollIntoView({ block: "nearest" }); document.getElementById("bIsland").focus({ preventScroll: true }); }
-    if (act === "cancel") { draft = null; draw(); el.querySelector("[data-act=edit]")?.focus({ preventScroll: true }); }
+    if (act === "reroll") { keepForm(); draft.name = newName(); oops = ""; draw(); el.querySelector("[data-act=reroll]").focus({ preventScroll: true }); }
+    if (act === "edit") { draft = { ...me }; oops = ""; draw(); document.getElementById("bForm").scrollIntoView({ block: "nearest" }); document.getElementById("bName").focus({ preventScroll: true }); }
+    if (act === "cancel") { draft = null; oops = ""; draw(); el.querySelector("[data-act=edit]")?.focus({ preventScroll: true }); }
     if (act === "leave") leave();
     if (act === "retry") refresh();
     if (act === "challenge") challenge();
   });
   el.addEventListener("submit", e => {
     e.preventDefault(); keepForm();
+    draft.name = tidy(draft.name); oops = nameProblem(draft.name);
+    if (oops) { draw(); return document.getElementById("bName").focus({ preventScroll: true }); }
     if (!ISLE[draft.island]) return;
-    me = { ...me, key: me?.key || newKey(), adjective: draft.adjective, animal: draft.animal, num: draft.num, island: draft.island, school: draft.school || "" };
+    me = { ...me, changed: true, key: me?.key || newKey(), name: draft.name, island: draft.island, school: draft.school || "" };
     store(me); draft = null;
-    tab = me.school ? "schools" : "islands";
-    refresh().then(() => el.querySelector(`[data-tab=${tab}]`)?.focus({ preventScroll: true }));
+    tab = "players"; isle = "";
+    refresh().then(() => (draft ? document.getElementById("bName") : el.querySelector(`[data-tab=${tab}]`))?.focus({ preventScroll: true }));
+  });
+  el.addEventListener("change", e => {
+    if (e.target.id !== "bIsle") return;
+    isle = e.target.value; keepForm();
+    refresh().then(() => document.getElementById("bIsle")?.focus({ preventScroll: true }));
   });
   const hb = document.getElementById("boardsBtn");
   if (hb) hb.onclick = () => { open = !open; open ? refresh() : draw(); };
@@ -191,12 +212,14 @@ function sampleApi() {
   const PTS = [10, 30, 60, 85, 100], mine = {};
   const homes = { oahu: 46, hawaii: 21, maui: 17, kauai: 13, molokai: 6, lanai: 3, away: 12 };
   const crewSchools = { oahu: ["farrington", "kahuku", "mckinley", "mililani", "punahou", "iolani", "waianae", "ks-kapalama"], hawaii: ["hilo", "waiakea", "konawaena"], maui: ["baldwin", "lahainaluna", "maui-high"], kauai: ["kapaa", "kauai-high"], molokai: ["molokai-high"], lanai: ["lanai-high"] };
+  const first = ["Kai", "Leilani", "Makoa", "Tita", "Uncle Bo", "Auntie Nani", "Braddah J", "Keoni", "Mele", "Noa", "Pua", "Ikaika", "Malia", "Koa", "Kawika", "Sis", "Tutu Kane", "Nalani"];
+  const sampleName = r => r() < .7 ? first[Math.floor(r() * first.length)] + (r() < .5 ? " " + (1 + Math.floor(r() * 98)) : "") : `${D.adjectives[Math.floor(r() * 24)]} ${D.animals[Math.floor(r() * 24)]}`;
   function dayRows(d) {
     const r = rnd(d * 7919 + 5), rows = [];
     for (const [island, n] of Object.entries(homes)) for (let i = 0; i < n; i++) {
       const few = crewSchools[island] || crewSchools.oahu;
       let pts = 0; for (let q = 0; q < 7; q++) { const x = r(); pts += x < .1 ? 0 : PTS[Math.min(4, Math.floor(r() * r() * 6))]; }
-      rows.push({ adjective: Math.floor(r() * D.adjectives.length), animal: Math.floor(r() * D.animals.length), num: 1 + Math.floor(r() * 68), island, school: r() < .85 ? few[Math.floor(r() * few.length)] : null, points: pts });
+      rows.push({ name: sampleName(r), island, school: r() < .85 ? few[Math.floor(r() * few.length)] : null, points: pts });
     }
     if (mine[d]) rows.push(mine[d]);
     return rows;
@@ -212,14 +235,17 @@ function sampleApi() {
     const t = {}; for (let d = a; d <= b; d++) crewDay(kind, d).forEach(c => { const x = t[c.id] ||= { id: c.id, players: 0, points: null }; x.players = Math.max(x.players, c.players); if (c.points != null) x.points = Math.round(((x.points || 0) + c.points) * 10) / 10; });
     return Object.values(t).sort((x, y) => (y.points ?? -1) - (x.points ?? -1) || y.players - x.players);
   };
-  const put = (d, a) => { mine[d] ||= { me: true, adjective: a.p_adjective, animal: a.p_animal, num: a.p_num, island: a.p_island, school: a.p_school, points: a.p_tiers.reduce((x, t) => x + (PTS[t] || 0), 0) }; };
+  const put = (d, a) => {
+    mine[d] ||= { me: true, island: a.p_island, school: a.p_school, points: a.p_tiers.reduce((x, t) => x + (PTS[t] || 0), 0) };
+    mine[d].name = a.p_name;
+  };
   return {
     submit: async a => put(a.p_day, a),
     leave: async () => { for (const d in mine) delete mine[d]; },
     read: async a => {
       // After a reload the sample store is empty, so put back a score this browser already posted.
-      if (me && game && me.posted === a.p_day && !mine[a.p_day]) put(a.p_day, { p_adjective: me.adjective, p_animal: me.animal, p_num: me.num, p_island: me.sailed.island, p_school: me.sailed.school, p_tiers: game.tiers });
-      const rows = dayRows(a.p_day).sort((x, y) => y.points - x.points || !!y.me - !!x.me), wk = a.p_day - (a.p_day - 1) % 7;
+      if (me && game && me.posted === a.p_day && !mine[a.p_day]) put(a.p_day, { p_name: me.name, p_island: me.sailed.island, p_school: me.sailed.school, p_tiers: game.tiers });
+      const rows = dayRows(a.p_day).filter(p => !a.p_island || p.island === a.p_island).sort((x, y) => y.points - x.points || !!y.me - !!x.me), wk = a.p_day - (a.p_day - 1) % 7;
       const ranked = rows.map(p => ({ ...p, school: undefined, place: 1 + rows.filter(o => o.points > p.points).length }));
       return { total: rows.length, players: ranked.filter((p, i) => i < 20 || p.me), islands: { day: crews("island", a.p_day, a.p_day), week: crews("island", wk, a.p_day) }, schools: { day: crews("school", a.p_day, a.p_day), week: crews("school", wk, a.p_day) } };
     }
