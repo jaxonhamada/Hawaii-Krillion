@@ -218,6 +218,7 @@ footer{text-align:center;color:#7fa3ab;font-size:13px;padding:0 16px 30px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="boards.css">
 </head>
 <body>
 <div class="sky">
@@ -303,6 +304,7 @@ footer{text-align:center;color:#7fa3ab;font-size:13px;padding:0 16px 30px}
     <div class="row">
       <button class="btn" id="startBtn" type="button">Start today's voyage</button>
       <button class="ghost" id="practiceBtn" type="button">Play with new questions</button>
+      <button class="ghost" id="boardsBtn" type="button" aria-expanded="false" aria-controls="boards" hidden>Leaderboards</button>
     </div>
     <button class="link" id="howBtn" type="button">How to play</button>
     <svg class="kii" viewBox="0 0 600 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Petroglyph-style figures: people, a honu, a canoe sail, a shark and a star">
@@ -361,6 +363,8 @@ footer{text-align:center;color:#7fa3ab;font-size:13px;padding:0 16px 30px}
       <g transform="translate(510 6)"><path d="M4 22 h60 M4 22 l8 -14 l8 14 l8 -14 l8 14 l8 -14 l8 14 l8 -14 l8 14 M4 30 l8 14 l8 -14 l8 14 l8 -14 l8 14 l8 -14 l8 14 l8 -14"/></g>
     </svg>
   </section>
+
+  <section id="boards" aria-label="Leaderboards" hidden></section>
 </main>
 
 <div class="kapa thin" aria-hidden="true" style="max-width:720px;margin:0 auto 18px"></div>
@@ -406,6 +410,8 @@ footer{text-align:center;color:#7fa3ab;font-size:13px;padding:0 16px 30px}
 <script src="audio/recordings.js"></script>
 <script src="backend.js"></script>
 <script src="missed.js"></script>
+<script src="boards-data.js"></script>
+<script src="boards.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

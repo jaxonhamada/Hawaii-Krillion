@@ -1,0 +1,41 @@
+/* Leaderboards (boards.js) */
+#boards{margin-top:28px}
+.bhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.bhead h2{font-size:clamp(30px,5vw,42px)}
+.bsample{background:var(--gold);color:var(--isle);font-weight:700;font-size:13px;padding:4px 10px}
+.bseg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bseg button{background:transparent;color:var(--cream);border:2px solid var(--line);font-weight:700;font-size:16px;padding:8px 16px;min-height:44px}
+.bseg button[aria-pressed=true]{background:var(--cream);border-color:var(--cream);color:var(--deep)}
+.bseg.small{margin-top:10px}
+.bseg.small button{font-size:14px;padding:4px 12px;min-height:44px}
+.bline{font:800 clamp(22px,3.6vw,28px)/1.15 "Big Shoulders Display",sans-serif;margin:18px 0 4px}
+.bnote{color:var(--mute);font-size:15px;margin:6px 0 0}
+.blist{list-style:none;margin:14px 0 0;padding:0}
+.blist li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 10px;border-bottom:1px solid var(--line)}
+.blist .rk{font:800 22px/1 "Big Shoulders Display",sans-serif;color:var(--mute)}
+.blist .nm{font-weight:700;overflow-wrap:anywhere}
+.blist .nm small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.blist .sc{font:800 24px/1 "Big Shoulders Display",sans-serif;font-variant-numeric:tabular-nums}
+.blist .tr{grid-column:2/4;height:6px;background:#244a5a}
+.blist .tr i{display:block;height:100%;background:var(--t0)}
+.blist li.me{background:#1b4b60;box-shadow:inset 4px 0 0 var(--gold)}
+.blist li.me .tr i{background:var(--gold)}
+.blist li.wait .nm{color:var(--mute);font-weight:600}
+.blist li.gap{border-top:2px dashed var(--line)}
+.bform{margin-top:28px}
+.bform label{display:block;font-weight:700;margin-top:16px}
+.bform label small{font-weight:400;color:var(--mute)}
+.bform select{display:block;width:100%;margin-top:6px;background:var(--deep);color:var(--cream);border:2px solid var(--line);font:600 17px "Josefin Sans",sans-serif;padding:10px 12px;min-height:48px}
+.bform select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bname{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.bname input{flex:1 1 200px;background:var(--deep);color:var(--cream);border:2px solid var(--line);font:600 17px "Josefin Sans",sans-serif;padding:10px 12px;min-height:48px}
+.bname input::placeholder{color:#8fb0b6}
+.bname input[aria-invalid]{border-color:#ff8f86}
+.card .boops{color:#ff8f86;font-weight:700;margin:6px 0 0}
+.boops:empty{display:none}
+.bpick{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:700}
+.bpick select{flex:0 1 260px;background:var(--deep);color:var(--cream);border:2px solid var(--line);font:600 17px "Josefin Sans",sans-serif;padding:8px 12px;min-height:44px}
+.bpick select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bname .ghost{padding:8px 14px;min-height:44px}
+.blinks{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px}
+.blinks .link{margin:0;padding:10px 0;text-align:left}

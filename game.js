@@ -273,6 +273,7 @@ const SFX = (() => {
 function show(id) {
   for (const s of ["home", "play", "end"]) $(s).hidden = s !== id;
   S.mode = id;
+  window.Boards?.view(id, dayNum());
 }
 const tiersHTML = () => TIERS.map((t, i) => `<div class="tier t${i}" style="background:${t.color}"><svg class="glyph" viewBox="0 0 80 40" fill="currentColor" aria-hidden="true">${ANIMALS[i]}</svg><b>${t.pts}</b><small>${t.name}</small></div>`).join("");
 
@@ -515,6 +516,7 @@ function renderEnd() {
   const pts = ptsOf(S.results), isle = islandOf(pts), st = load(), i = islandIdx(pts), nxt = ISLANDS[i + 1];
   show("end");
   window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  if (!S.practice) window.Boards?.ended({ day: S.day, tiers: S.results.map(r => r.tier) });
   $("eDay").textContent = `Day ${S.day}`;
   $("eMode").textContent = S.practice ? "Practice" : "Today's voyage";
   $("eTitle").textContent = "Setting sail from Hawaiʻi Island…";
