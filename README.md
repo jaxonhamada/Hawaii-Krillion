@@ -27,10 +27,31 @@ A daily rarity trivia game about Hawaiʻi, in the spirit of Krillion. You get 7 
 
 - `index.html`: layout, colours, niho manō and kapa patterns, petroglyphs and the island-chain scene (inline SVG)
 - `game.js`: game logic, including the daily prompt pick, answer matching, timer, the dive animation (`buildWorld`, `renderReveal`), the voyage, scoring and streaks. The tiers and islands are the `TIERS` and `ISLANDS` arrays at the top.
-- `prompts.js`: the prompt bank, 70 prompts and about 9,100 answers. Each prompt lists answers in five tiers, common to rare. `"Display|alias|alias"` adds spellings. Matching ignores case, ʻokina, macrons and punctuation, and forgives a small typo on longer names.
+- `missed.js`: the "That should count" button on the reveal card. Players flag a guess that didn't score.
+- `backend.js`: the connection to the game's database. Leave the url and key blank and online features stay off.
+- `supabase/migrations/`: the database tables and functions
+- `share.png`, `icon.svg`, `icon.png`: link preview and tab icons
+- `prompts.js`: the prompt bank, 70 prompts and about 15,800 answers. Each prompt lists answers in five tiers, common to rare. `"Display|alias|alias"` adds spellings. Matching ignores case, ʻokina, macrons and punctuation, and forgives a small typo on longer names.
 - `boards.js`, `boards-data.js`, `boards.css`: leaderboards (islands, schools and players), with the lists of islands, schools and nickname words. They stay hidden until the database is connected. Set `window.BOARDS_SAMPLE = true` before `boards.js` loads to see them with made-up scores.
 - `supabase/migrations/20261224000000_leaderboards.sql`: the leaderboard tables and rules. To take a cheater off the boards, set `hidden = true` on their row in `game.board_players`.
 - `test/`: `node test/boards-data.test.js` checks that the lists and the SQL match; `test/leaderboards.test.sql` tests the rules on an empty local Postgres.
+
+## Missed answers
+
+Flagged guesses land in the private table `game.missed_answers`. To see the gaps, most requested first, run this in the Supabase SQL editor:
+
+```sql
+select prompt, answer, players from game.missed_answer_list;
+```
+
+Once an answer is added to `prompts.js` or turned down, record it so it leaves the list:
+
+```sql
+insert into game.missed_answer_reviews (prompt, answer_key, decision)
+select prompt, answer_key, 'added' from game.missed_answer_list where answer = 'shoots';
+```
+
+Each browser counts once per answer, using a random id. No names or accounts are stored.
 
 ## Run it
 

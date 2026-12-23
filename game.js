@@ -314,7 +314,7 @@ function submit(e) {
 function finishPrompt(m) {
   clearInterval(timer);
   SFX.stopRiff();
-  S.results.push({ p: S.order[S.i], tier: m ? m.tier : -1, answer: m ? m.show : null, timeUp: !m && left <= 0 });
+  S.results.push({ p: S.order[S.i], tier: m ? m.tier : -1, answer: m ? m.show : null, timeUp: !m && left <= 0, tries: S.tried });
   S.tried = [];
   S.i++;
   renderReveal(true);
@@ -441,6 +441,7 @@ function fillCard(r, p) {
     if (picks.length >= 4) break;
   }
   $("dLead").textContent = r.tier >= 4 ? "Nothing sinks deeper than that." : r.tier >= 0 ? "Rarer answers that would have sunk deeper" : "Answers that would have worked";
+  Missed.render($("dMissed"), p.q, r.tries, raw => depl(norm(raw)));
   $("dChips").innerHTML = picks.slice(0, 4).map(([n, x]) => `<span class="chip"><i style="background:${TIERS[x].color}"></i>${esc(n)}<small>${TIERS[x].name}</small></span>`).join("");
 }
 
@@ -530,9 +531,11 @@ function sailTo(pts, done) {
   requestAnimationFrame(step);
 }
 
+// Add the game's address to shared results, but only on a public web page others can open.
+const siteLink = () => location.protocol === "https:" && !window.claude && !/claude/.test(location.hostname) ? `\n${location.origin}${location.pathname}` : "";
 function shareText() {
   const pts = ptsOf(S.results);
-  return `Kamaʻāina ${S.practice ? "practice" : "Day " + S.day} · sailed to ${islandOf(pts).name}\n${S.results.map(r => r.tier >= 0 ? TIERS[r.tier].emoji : "🫧").join("")}\n${pts} points`;
+  return `Kamaʻāina ${S.practice ? "practice" : "Day " + S.day} · sailed to ${islandOf(pts).name}\n${S.results.map(r => r.tier >= 0 ? TIERS[r.tier].emoji : "🫧").join("")}\n${pts} points${siteLink()}`;
 }
 async function share() {
   const txt = shareText();
@@ -589,6 +592,7 @@ function start(data) {
     else renderPrompt();
   } else if (!st.seenHow) $("how").hidden = false;
 }
+Missed.flush();
 window.claude?.hot?.snapshot?.(() => ({ ...S, bank: BANK }));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
