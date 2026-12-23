@@ -27,12 +27,33 @@ A daily rarity trivia game about Hawaiʻi, in the spirit of Krillion. You get 7 
 
 - `index.html`: layout, colours, niho manō and kapa patterns, petroglyphs and the island-chain scene (inline SVG)
 - `game.js`: game logic, including the daily prompt pick, answer matching, timer, the dive animation (`buildWorld`, `renderReveal`), the voyage, scoring and streaks. The tiers and islands are the `TIERS` and `ISLANDS` arrays at the top.
-- `prompts.js`: the prompt bank, 70 prompts and about 9,100 answers. Each prompt lists answers in five tiers, common to rare. `"Display|alias|alias"` adds spellings. Matching ignores case, ʻokina, macrons and punctuation, and forgives a small typo on longer names.
+- `missed.js`: the "That should count" button on the reveal card. Players flag a guess that didn't score.
+- `backend.js`: the connection to the game's database. Leave the url and key blank and online features stay off.
+- `supabase/migrations/`: the database tables and functions
+- `share.png`, `icon.svg`, `icon.png`: link preview and tab icons
+- `prompts.js`: the prompt bank, 70 prompts and about 15,800 answers. Each prompt lists answers in five tiers, common to rare. `"Display|alias|alias"` adds spellings. Matching ignores case, ʻokina, macrons and punctuation, and forgives a small typo on longer names.
 - `facts.js`: the one-line facts on the reveal card, grouped by prompt, with the source each was checked against. An answer without its own fact shows one about another answer to the same prompt.
 - `audio/`: recordings of Hawaiian words by a speaker. `word-list.csv` is the list to read. Name each file by its number (`001.mp3`), put it in this folder, then run `node tools/recordings.js build`. A "Hear it" button appears on answers that have a recording. After adding facts or answers, `node tools/recordings.js list` adds the new words to the end of the list.
 
+## Missed answers
+
+Flagged guesses land in the private table `game.missed_answers`. To see the gaps, most requested first, run this in the Supabase SQL editor:
+
+```sql
+select prompt, answer, players from game.missed_answer_list;
+```
+
+Once an answer is added to `prompts.js` or turned down, record it so it leaves the list:
+
+```sql
+insert into game.missed_answer_reviews (prompt, answer_key, decision)
+select prompt, answer_key, 'added' from game.missed_answer_list where answer = 'shoots';
+```
+
+Each browser counts once per answer, using a random id. No names or accounts are stored.
+
 ## Run it
 
-There's no build step. Open `index.html` in a browser, or serve the folder with `npx serve .`. It also works on GitHub Pages: Settings → Pages → deploy from `main`.
+There's no build step. Open `index.html` in a browser, or serve the folder with `npx serve .`. The public site is served by GitHub Pages from `main`, at https://jaxonhamada.github.io/kamaaina/. Every push to `main` goes live within a few minutes.
 
 Day 1 is 2026-12-20 (`LAUNCH` in `game.js`). Each day picks 7 prompts from the bank with a date seed, so everyone gets the same set. Streaks and results are kept in the browser's localStorage.
