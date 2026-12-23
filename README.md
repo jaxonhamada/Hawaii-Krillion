@@ -28,6 +28,9 @@ A daily rarity trivia game about Hawaiʻi, in the spirit of Krillion. You get 7 
 - `index.html`: layout, colours, niho manō and kapa patterns, petroglyphs and the island-chain scene (inline SVG)
 - `game.js`: game logic, including the daily prompt pick, answer matching, timer, the dive animation (`buildWorld`, `renderReveal`), the voyage, scoring and streaks. The tiers and islands are the `TIERS` and `ISLANDS` arrays at the top.
 - `prompts.js`: the prompt bank, 70 prompts and about 9,100 answers. Each prompt lists answers in five tiers, common to rare. `"Display|alias|alias"` adds spellings. Matching ignores case, ʻokina, macrons and punctuation, and forgives a small typo on longer names.
+- `boards.js`, `boards-data.js`, `boards.css`: leaderboards (islands, schools and players), with the lists of islands, schools and nickname words. They stay hidden until the database is connected. Set `window.BOARDS_SAMPLE = true` before `boards.js` loads to see them with made-up scores.
+- `supabase/migrations/20261224000000_leaderboards.sql`: the leaderboard tables and rules. To take a cheater off the boards, set `hidden = true` on their row in `game.board_players`.
+- `test/`: `node test/boards-data.test.js` checks that the lists and the SQL match; `test/leaderboards.test.sql` tests the rules on an empty local Postgres.
 
 ## Run it
 
