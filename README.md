@@ -28,6 +28,8 @@ A daily rarity trivia game about Hawaiʻi, in the spirit of Krillion. You get 7 
 - `index.html`: layout, colours, niho manō and kapa patterns, petroglyphs and the island-chain scene (inline SVG)
 - `game.js`: game logic, including the daily prompt pick, answer matching, timer, the dive animation (`buildWorld`, `renderReveal`), the voyage, scoring and streaks. The tiers and islands are the `TIERS` and `ISLANDS` arrays at the top.
 - `prompts.js`: the prompt bank, 70 prompts and about 9,100 answers. Each prompt lists answers in five tiers, common to rare. `"Display|alias|alias"` adds spellings. Matching ignores case, ʻokina, macrons and punctuation, and forgives a small typo on longer names.
+- `facts.js`: the one-line facts on the reveal card, grouped by prompt, with the source each was checked against. An answer without its own fact shows one about another answer to the same prompt.
+- `audio/`: recordings of Hawaiian words by a speaker. `word-list.csv` is the list to read. Name each file by its number (`001.mp3`), put it in this folder, then run `node tools/recordings.js build`. A "Hear it" button appears on answers that have a recording. After adding facts or answers, `node tools/recordings.js list` adds the new words to the end of the list.
 
 ## Run it
 
