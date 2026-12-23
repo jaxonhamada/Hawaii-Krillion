@@ -2,7 +2,7 @@
 // The url and publishable key are safe to publish: with them a browser can only call the
 // functions granted in supabase/migrations. Leave them blank and online features stay off.
 window.Backend = (() => {
-  const CONFIG = { url: "", key: "" };
+  const CONFIG = { url: "https://xyllmobyeskulippdgag.supabase.co", key: "sb_publishable_yY_xSttLp9nybYK55CfKhQ_6V2ad8Xa" };
   const PLAYER = "kamaaina-player";
   let memoryId = null;
   const newId = () => crypto.randomUUID?.() ?? "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c =>
