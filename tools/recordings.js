@@ -1,7 +1,7 @@
 // Hawaiian word recordings.
 //   node tools/recordings.js list   rebuild audio/word-list.csv, the list for the speaker to read
 //   node tools/recordings.js build  rebuild audio/recordings.js from the files in audio/
-// A recording is named by its number in the list, with anything after it: 001.mp3 or "001 aloha.m4a".
+// A recording is named by its number in the list, with anything after it: 001.mp3 or "001 aloha.mp3". MP3 or WAV only.
 // Numbers never change once given: "list" keeps the existing rows and adds new words at the end.
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, ".."), dir = path.join(root, "audio");
@@ -42,7 +42,7 @@ if (cmd === "list") {
 } else if (cmd === "build") {
   const byN = new Map(readList().map(r => [+r.n, r.word])), out = {};
   for (const f of fs.readdirSync(dir).sort()) {
-    if (!/\.(mp3|m4a|wav|ogg)$/i.test(f)) continue;
+    if (!/\.(mp3|wav)$/i.test(f)) continue;
     const word = byN.get(parseInt(f, 10));
     if (!word) { console.warn(`Skipped ${f}: its number isn't in the word list`); continue; }
     out[low(word)] = f;
