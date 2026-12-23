@@ -57,6 +57,6 @@ Each browser counts once per answer, using a random id. No names or accounts are
 
 ## Run it
 
-There's no build step. Open `index.html` in a browser, or serve the folder with `npx serve .`. The public site is served by GitHub Pages from `main`, at https://jaxonhamada.github.io/kamaaina/. Every push to `main` goes live within a few minutes.
+There's no build step. Open `index.html` in a browser, or serve the folder with `npx serve .`. The public site is served by GitHub Pages from `main`, at https://playkamaaina.github.io/. Every push to `main` goes live within a few minutes.
 
 Day 1 is 2026-12-20 (`LAUNCH` in `game.js`). Each day picks 7 prompts from the bank with a date seed, so everyone gets the same set. Streaks and results are kept in the browser's localStorage.
