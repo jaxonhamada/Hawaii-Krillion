@@ -120,7 +120,7 @@ const dailySet = n => shuffle(P.map((_, i) => i), rng(n * 9973 + 17)).slice(0, P
 // ---------- storage ----------
 const KEY = "makai-v1"; // kept from the earlier name so streaks carry over
 // Saved games store prompt positions, so bump BANK whenever prompts are removed or reordered.
-const BANK = 2;
+const BANK = 3;
 function load() {
   let d; try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { d = {}; }
   if (d.bank !== BANK) { delete d.games; delete d.seen; d.bank = BANK; }
